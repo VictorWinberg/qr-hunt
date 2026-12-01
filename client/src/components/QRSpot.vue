@@ -16,10 +16,6 @@
                 <i class="fas fa-clock"></i>
                 {{ walkingTimeToMarker(userCoords, qrSpot) }}
               </div>
-              <!-- <div class="qrspot-info__rating">
-                <i class="far fa-star"></i>
-                {{ qrSpot.rating || "N/A" }}
-              </div> -->
             </div>
           </div>
           <div v-if="panel === QR_SPOT_PANEL.SHOW_DETAILS">
@@ -151,10 +147,6 @@ export default Vue.extend({
 }
 
 .qrspot-info__distance {
-  padding: 0 10px;
-}
-
-.qrspot-info__rating {
   padding: 0 10px;
 }
 
