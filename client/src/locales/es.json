@@ -70,7 +70,14 @@
     "update-name": "Actualiza el nombre genial de tu lugar",
     "view-hint-question": "¿Necesitas una pista?",
     "replace-qrcode": "¿Reemplazar el código QR que falta?",
-    "last-visited": "Última visita"
+    "last-visited": "Última visita",
+    "see-more": "Ver más",
+    "see-less": "Ver menos",
+    "review-collapsed": "¿Qué te pareció este lugar? Añade un comentario",
+    "review-prompt": "Por favor, reseña el último lugar QR que recogiste",
+    "review-placeholder": "Escribe un comentario...",
+    "review-send": "Enviar",
+    "review-sent": "¡Gracias por tu reseña!"
   },
   "scanner": {
     "title": "Escanear QR"

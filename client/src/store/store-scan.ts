@@ -58,6 +58,7 @@ export default {
                   commit("qrSpot/setModalState", QR_SPOT_PANEL.SHOW_DETAILS, {
                     root: true
                   });
+                  EventBus.$emit(EVENT_TYPE.QR_SPOT_COMMENTS_UPDATE);
                 }
               }
             ]

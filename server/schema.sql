@@ -52,8 +52,7 @@ CREATE TABLE qrspots (
 DROP TABLE IF EXISTS qrshards CASCADE;
 CREATE TABLE qrshards (
   id        SERIAL        NOT NULL,
-  rating    INT,
-  comment   VARCHAR(255),
+  comment   VARCHAR(63),
 
   user_id   INT,
   qrspot_id INT,

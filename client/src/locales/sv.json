@@ -70,7 +70,14 @@
     "update-name": "Uppdatera namnet på din fantastiska plats",
     "view-hint-question": "Behöver du en ledtråd?",
     "replace-qrcode": "Ersätt försvunnen QR kod?",
-    "last-visited": "Senast besökt"
+    "last-visited": "Senast besökt",
+    "see-more": "Visa mer",
+    "see-less": "Visa mindre",
+    "review-collapsed": "Hur var den här platsen? Lägg till en kommentar",
+    "review-prompt": "Recensera gärna den senaste QR-platsen du samlade",
+    "review-placeholder": "Skriv en kommentar...",
+    "review-send": "Skicka",
+    "review-sent": "Tack för din recension!"
   },
   "scanner": {
     "title": "QR Scanner"

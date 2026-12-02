@@ -70,7 +70,14 @@
     "update-name": "Update the awesome name for your spot",
     "view-hint-question": "Do you need a hint?",
     "replace-qrcode": "Replace missing QR code?",
-    "last-visited": "Last visited"
+    "last-visited": "Last visited",
+    "see-more": "See more",
+    "see-less": "See less",
+    "review-collapsed": "How was this spot? Add a comment",
+    "review-prompt": "Please review the last QR spot you collected",
+    "review-placeholder": "Write a comment...",
+    "review-send": "Send",
+    "review-sent": "Thanks for your review!"
   },
   "scanner": {
     "title": "QR Scan"

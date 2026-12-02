@@ -4,8 +4,6 @@
  *   schemas:
  *     QRShard:
  *       properties:
- *         rating:
- *           type: integer
  *         comment:
  *           type: string
  *         qrspot_id:
@@ -16,7 +14,7 @@ const { keyValuePairs } = require("../utils");
 
 module.exports = db => ({
   create: async (userId, qrshard) => {
-    const valid = ["rating", "comment", "qrspot_id"];
+    const valid = ["comment", "qrspot_id"];
     const { keys, values, indices } = keyValuePairs(valid, qrshard);
     await db.query("BEGIN TRANSACTION");
 
@@ -38,15 +36,40 @@ module.exports = db => ({
   },
 
   update: async (userId, id, qrshard) => {
-    const valid = ["rating", "comment"];
-    const { keyIndices, values } = keyValuePairs(valid, qrshard);
     const sql = `
-        UPDATE qrshards SET ${keyIndices}
-        WHERE id = ${id} AND user_id = ${userId}
+        UPDATE qrshards SET comment = $1
+        WHERE id = $2 AND user_id = $3
         RETURNING *`;
 
-    const { rows, err } = await db.query(sql, values);
+    const { rows, err } = await db.query(sql, [qrshard.comment, id, userId]);
     return { qrshard: rows[0], err };
+  },
+
+  getCommentsByQRSpot: async qrspotId => {
+    const sql = `
+        SELECT qrshards.id, qrshards.comment, qrshards.created_at, users.username
+        FROM qrshards
+        LEFT JOIN users ON qrshards.user_id = users.id
+        WHERE qrshards.qrspot_id = $1
+        AND qrshards.comment IS NOT NULL AND qrshards.comment <> ''
+        ORDER BY qrshards.created_at DESC
+        LIMIT 50`;
+
+    const { rows, err } = await db.query(sql, [qrspotId]);
+    return { comments: rows, err };
+  },
+
+  getReviewable: async (userId, qrspotId) => {
+    const sql = `
+        SELECT id FROM qrshards
+        WHERE user_id = $1 AND qrspot_id = $2
+        AND created_at > now() - interval '3 hours'
+        AND (comment IS NULL OR comment = '')
+        ORDER BY created_at DESC
+        LIMIT 1`;
+
+    const { rows, err } = await db.query(sql, [userId, qrspotId]);
+    return { reviewable: rows[0] || null, err };
   },
 
   getAll: async userId => {
