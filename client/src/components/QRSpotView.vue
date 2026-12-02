@@ -144,7 +144,7 @@ export default Vue.extend({
 }
 
 .view-note--clamped {
-  max-height: 4.5em;
+  max-height: 8em;
   overflow: hidden;
 }
 
