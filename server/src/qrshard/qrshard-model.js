@@ -63,7 +63,7 @@ module.exports = db => ({
     const sql = `
         SELECT id FROM qrshards
         WHERE user_id = $1 AND qrspot_id = $2
-        AND created_at::date = now()::date
+        AND created_at > now() - interval '3 hours'
         AND (comment IS NULL OR comment = '')
         ORDER BY created_at DESC
         LIMIT 1`;
