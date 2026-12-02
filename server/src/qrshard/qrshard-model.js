@@ -59,7 +59,6 @@ module.exports = db => ({
     return { comments: rows, err };
   },
 
-  // The user's shard for this spot from today that has no comment yet
   getReviewable: async (userId, qrspotId) => {
     const sql = `
         SELECT id FROM qrshards

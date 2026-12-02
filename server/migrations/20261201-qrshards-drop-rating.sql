@@ -1,1 +1,4 @@
 ALTER TABLE qrshards DROP COLUMN rating;
+
+ALTER TABLE qrshards
+ALTER COLUMN comment TYPE VARCHAR(63);

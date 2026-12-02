@@ -87,7 +87,6 @@ export default Vue.extend({
       if (!id) return;
 
       const { data, err } = await api.get(`/api/qrspots/${id}/comments`);
-      // Ignore the response if another spot was selected meanwhile
       if (err || !this.qrSpot || this.qrSpot.id !== id) return;
       this.comments = (data && data.comments) || [];
       this.reviewable = (data && data.reviewable) || null;

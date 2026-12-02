@@ -1,7 +1,7 @@
 const { distance } = require("../utils");
 
 const qr_spot_distance = 100; // in meters
-const max_comment_length = 255;
+const max_comment_length = 63;
 
 module.exports = ({ app, db, isLoggedIn }) => {
   const QRShard = require("./qrshard-model")(db);

@@ -41,7 +41,7 @@ export default Vue.extend({
       comment: "",
       expanded: false,
       sending: false,
-      maxLength: 255
+      maxLength: 63
     };
   },
   computed: {
