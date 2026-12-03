@@ -16,21 +16,24 @@ const welcome = () => {
     recruit = true;
   } else if (now().diff(latestWelcome, "week") > 1) {
     recruit = false;
-  } else {
-    localStorage.setItem("latestWelcome", now().toJSON());
-    return;
+  }
+
+  localStorage.setItem("latestWelcome", now().toJSON());
+  if (recruit === undefined) return;
+
+  if (!recruit) {
+    return Snackbar.show({
+      text: "Welcome back! So glad you're back, we missed you!",
+      pos: "top-center"
+    });
   }
 
   Snackbar.show({
     text: `
       <div class="achievement-top">
-        <p>${recruit ? "Welcome!" : "Welcome back!"}</p>
+        <p>Welcome!</p>
       </div>
-      ${
-        recruit
-          ? "It's a pleasure and an honor to have you join the hunt!"
-          : "So glad you're back! We missed you!"
-      }
+      It's a pleasure and an honor to have you join the hunt!
       <i class="fal fa-grin-hearts"></i>
       <br/>
       <h3>Let the QR-Hunt begin! <i class="fas fa-helmet-battle"></i> <i class="fas fa-fist-raised"></i></h3>
@@ -43,11 +46,7 @@ const welcome = () => {
     duration: 0,
     pos: undefined,
     customClass: "achievement-popup",
-    onActionClick: async () => {
-      Snackbar.close();
-
-      localStorage.setItem("latestWelcome", now().toJSON());
-    }
+    onActionClick: () => Snackbar.close()
   });
 };
 

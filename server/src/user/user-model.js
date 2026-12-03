@@ -77,7 +77,7 @@ const SELECT_USERS_SQL_FULL = `
   )
 
   ${SELECT_USERS_SQL(
-    `, COALESCE(streak, 0) AS streak, max_streak, CAST(COALESCE(qrshards_score + achievements_score, 0) AS int) AS xp`
+    `, COALESCE(streak, 0) AS streak, max_streak, CAST(COALESCE(qrshards_score, 0) + COALESCE(achievements_score, 0) AS int) AS xp`
   )}
   LEFT JOIN qrshards_count USING (id)
   LEFT JOIN achievements_count USING (id)
@@ -96,7 +96,7 @@ const SELECT_USERS_SQL_DATE = (from, to) => `
   )
 
   ${SELECT_USERS_SQL(`, qrshards_date_count.qrshards_score AS score,
-    qrshards_count.qrshards_score + achievements_score AS xp`)}
+    COALESCE(qrshards_count.qrshards_score, 0) + COALESCE(achievements_score, 0) AS xp`)}
   LEFT JOIN qrshards_count USING (id)
   LEFT JOIN achievements_count USING (id)
   LEFT JOIN qrshards_date_count USING (id)

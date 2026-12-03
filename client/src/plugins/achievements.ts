@@ -4,7 +4,9 @@ import { api } from "@/utils/api";
 import EventBus from "./event-bus";
 
 const delay = 3 * 1000;
+const THANKFUL_MIN_LVL = 5;
 let timeout = -1;
+let userLvl = 0;
 
 export const newAchievements = async () => {
   // Don't show achievements when in intro mode
@@ -53,7 +55,8 @@ export const newAchievements = async () => {
   }
 };
 
-EventBus.$on(EVENT_TYPE.AUTH_CHANGE, ({ isAuthenticated }) => {
+EventBus.$on(EVENT_TYPE.AUTH_CHANGE, ({ isAuthenticated, lvl = 0 }) => {
+  userLvl = lvl;
   if (isAuthenticated) {
     clearTimeout(timeout);
     timeout = setTimeout(newAchievements, delay);
@@ -66,6 +69,8 @@ EventBus.$on(EVENT_TYPE.API_REQUEST_UPDATE, () => {
 });
 
 const isThankful = async () => {
+  if (userLvl < THANKFUL_MIN_LVL) return;
+
   const thankful = await api.get("/api/achievements/thankful");
   if (!thankful.err && !thankful.data) {
     Snackbar.show({
@@ -84,6 +89,5 @@ const isThankful = async () => {
 };
 
 if (Math.random() < 0.1 && !localStorage.getItem("thankful")) {
-  clearTimeout(timeout);
-  timeout = setTimeout(isThankful, 30 * 1000);
+  setTimeout(isThankful, 30 * 1000);
 }
