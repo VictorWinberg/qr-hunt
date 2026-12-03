@@ -4,15 +4,15 @@ class Level {
   }
 
   get lvl() {
-    return Math.floor(Math.sqrt(this.xp));
+    return Math.floor(Math.sqrt(this.xp)) + 1;
   }
 
   get lvlXp() {
-    return this.xp - Math.pow(this.lvl, 2);
+    return this.xp - Math.pow(this.lvl - 1, 2);
   }
 
   get reqLvlXp() {
-    return Math.pow(this.lvl + 1, 2) - Math.pow(this.lvl, 2);
+    return Math.pow(this.lvl, 2) - Math.pow(this.lvl - 1, 2);
   }
 }
 

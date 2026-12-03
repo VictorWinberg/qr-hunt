@@ -2,9 +2,6 @@ const { haveCalled } = require("../utils");
 const { now } = require("../dayjs");
 
 module.exports = {
-  USER_HAS_SIGNED_UP: ({ req, res }) => {
-    return haveCalled(req, res)("/auth/google/callback", "GET", 302);
-  },
   THANKFUL: ({ req, res }) => {
     return haveCalled(req, res)("/api/achievements/thankful", "POST", 204);
   },
@@ -77,9 +74,10 @@ module.exports = {
     const response = await Achievement.getByName(user.id, "LEVEL_UP");
     const { achievement, err } = response;
     if (err) return false;
-    if (!achievement) return user.lvl > 0;
+    // Everyone starts at level 1, so level-ups earned is one less than lvl
+    if (!achievement) return user.lvl > 1;
 
-    return user.lvl > achievement.count;
+    return user.lvl - 1 > achievement.count;
   },
   FIRST_RECOLLECT: () => {
     return false;
