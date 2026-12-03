@@ -3,7 +3,10 @@
     <div
       ref="note"
       class="view-note"
-      :class="{ 'view-note--clamped': !noteExpanded }"
+      :class="{
+        'view-note--clamped': !noteExpanded,
+        'view-note--faded': !noteExpanded && noteOverflows
+      }"
     >
       {{ qrSpot.note }}
     </div>
@@ -146,6 +149,11 @@ export default Vue.extend({
 .view-note--clamped {
   max-height: 8em;
   overflow: hidden;
+}
+
+.view-note--faded {
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
 
 .view-note__toggle {
