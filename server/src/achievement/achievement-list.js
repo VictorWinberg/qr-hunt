@@ -74,7 +74,6 @@ module.exports = {
     const response = await Achievement.getByName(user.id, "LEVEL_UP");
     const { achievement, err } = response;
     if (err) return false;
-    // Everyone starts at level 1, so level-ups earned is one less than lvl
     if (!achievement) return user.lvl > 1;
 
     return user.lvl - 1 > achievement.count;
