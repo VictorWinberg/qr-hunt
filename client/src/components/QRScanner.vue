@@ -22,10 +22,6 @@ import QRScanner from "qr-scanner";
 import { QR_SPOT_PANEL } from "@/constants";
 import { findCamera } from "@/utils/camera";
 
-// eslint-disable-next-line import/no-webpack-loader-syntax
-import QRScannerWorkerPath from "!!file-loader!../../node_modules/qr-scanner/qr-scanner-worker.min.js";
-QRScanner.WORKER_PATH = QRScannerWorkerPath;
-
 export default Vue.extend({
   name: "QRScanner",
   data() {

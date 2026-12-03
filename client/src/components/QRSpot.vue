@@ -42,8 +42,8 @@
 import Vue from "vue";
 import { mapState, mapMutations } from "vuex";
 import { QR_SPOT_MODE, QR_SPOT_PANEL } from "@/constants";
-import QRSpotView from "./QRSpotView";
-import QRSpotUpdate from "./QRSpotUpdate";
+import QRSpotView from "./QRSpotView.vue";
+import QRSpotUpdate from "./QRSpotUpdate.vue";
 import { calculateWalkingTime, distance } from "@/utils/geo";
 
 export default Vue.extend({

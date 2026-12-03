@@ -1,7 +1,7 @@
 <template>
   <header>
     <router-link to="/" class="header-title">
-      <img alt="Logo" height="50" :src="require('@/assets/logo.svg')" />
+      <img alt="Logo" height="50" src="@/assets/logo.svg" />
     </router-link>
     <div class="header-delimiter"></div>
     <router-link to="/user" class="header-icon">

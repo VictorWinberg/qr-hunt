@@ -34,7 +34,7 @@
       :position="userCoords"
       :z-index="100"
       :icon="{
-        url: require('@/assets/position-marker.svg'),
+        url: icons.positionMarker,
         anchor: { x: 12, y: 12 }
       }"
       @click="centerMapToUser"
@@ -44,7 +44,7 @@
       :position="{ lat: 0, lng: 0 }"
       :z-index="100"
       :icon="{
-        url: require('@/assets/spinner.svg'),
+        url: icons.spinner,
         anchor: { x: 50, y: 50 },
         scaledSize: { width: 100, height: 100 }
       }"
@@ -82,7 +82,7 @@
       :position="{ lat: Number(marker.lat), lng: Number(marker.lng) }"
       :clickable="false"
       :icon="{
-        url: require('@/assets/puff.svg'),
+        url: icons.puff,
         anchor: { x: 32, y: 32 },
         scaledSize: { width: 64, height: 64 }
       }"
@@ -147,7 +147,7 @@
       <img
         alt="My Location"
         class="control-button__icon"
-        :src="require('@/assets/position-button.svg')"
+        src="@/assets/position-button.svg"
       />
     </div>
 
@@ -169,7 +169,7 @@
           :style="`transform: rotate(-${mapHeading}deg)`"
           alt="Compass"
           class="control-button__icon"
-          :src="require('@/assets/compass.svg')"
+          src="@/assets/compass.svg"
         />
       </div>
     </div>
@@ -181,11 +181,19 @@ import Vue from "vue";
 import { mapState, mapGetters, mapMutations, mapActions } from "vuex";
 import { EVENT_TYPE, QR_SPOT_MODE, QR_SPOT_PANEL } from "@/constants";
 import { api } from "@/utils/api";
-import Flame from "@/components/Flame";
+import Flame from "@/components/Flame.vue";
 import EventBus from "@/plugins/event-bus";
 import { now, parse } from "@/plugins/dayjs";
 import { mapTheme } from "@/theme/tokens";
 import { isRouteStopCollectedToday } from "@/route-planning/spotCollection";
+import positionMarker from "@/assets/position-marker.svg";
+import spinner from "@/assets/spinner.svg";
+import puff from "@/assets/puff.svg";
+import markerMissing from "@/assets/qr-spot-marker--missing.svg";
+import markerStale from "@/assets/qr-spot-marker--stale.svg";
+import markerNew from "@/assets/qr-spot-marker--new.svg";
+import markerUsed from "@/assets/qr-spot-marker--used.svg";
+import markerFree from "@/assets/qr-spot-marker--free.svg";
 
 export default Vue.extend({
   components: {
@@ -210,6 +218,7 @@ export default Vue.extend({
       mapHeading: 0,
       mapTilt: 0,
       QR_SPOT_MODE,
+      icons: { positionMarker, spinner, puff },
       zoomChange: -1
     };
   },
@@ -467,18 +476,18 @@ export default Vue.extend({
     },
     getIcon({ missing, collectedAt, lastVisitedAt }) {
       if (missing) {
-        return require("@/assets/qr-spot-marker--missing.svg");
+        return markerMissing;
       }
       if (this.isStaleLastVisit(lastVisitedAt)) {
-        return require("@/assets/qr-spot-marker--stale.svg");
+        return markerStale;
       }
       if (!collectedAt) {
-        return require("@/assets/qr-spot-marker--new.svg");
+        return markerNew;
       }
       if (now().isSame(collectedAt, "day")) {
-        return require("@/assets/qr-spot-marker--used.svg");
+        return markerUsed;
       }
-      return require("@/assets/qr-spot-marker--free.svg");
+      return markerFree;
     },
     centerMapToUser({ zoom = true }) {
       if (!this.userCoords) return;

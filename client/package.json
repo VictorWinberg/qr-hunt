@@ -3,21 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve --open",
-    "build": "vue-cli-service build --report-json",
-    "lint": "vue-cli-service lint",
-    "bundle-analyze": "webpack-bundle-analyzer dist/report.json",
-    "i18n:report": "vue-cli-service i18n:report --src \"./src/**/*.?(js|vue)\" --locales \"./src/locales/**/*.json\"",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint --fix --ext .js,.ts,.vue src",
+    "bundle-analyze": "vite build --mode analyze",
     "stylelint": "stylelint --fix",
-    "test": "vue-cli-service test:unit --coverage"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@sentry/vue": "6.19.7",
-    "core-js": "3.49.0",
     "dayjs": "1.11.20",
     "intro.js": "4.3.0",
     "qr-scanner": "1.4.2",
-    "register-service-worker": "1.7.2",
     "vue": "2.7.16",
     "vue-i18n": "8.28.2",
     "vue-router": "3.6.5",
@@ -26,14 +24,10 @@
   },
   "devDependencies": {
     "@types/googlemaps": "3.43.3",
-    "@types/jest": "29.5.14",
     "@types/qrcode": "1.5.6",
-    "@vue/cli-plugin-babel": "4.5.19",
-    "@vue/cli-plugin-eslint": "4.5.19",
-    "@vue/cli-plugin-pwa": "4.5.19",
-    "@vue/cli-plugin-typescript": "4.5.19",
-    "@vue/cli-plugin-unit-jest": "4.5.19",
-    "@vue/cli-service": "4.5.19",
+    "@typescript-eslint/eslint-plugin": "1.13.0",
+    "@typescript-eslint/parser": "1.13.0",
+    "@vitejs/plugin-vue2": "2.3.4",
     "@vue/eslint-config-prettier": "6.0.0",
     "@vue/eslint-config-standard": "5.1.2",
     "@vue/eslint-config-typescript": "4.0.0",
@@ -45,31 +39,19 @@
     "eslint-plugin-promise": "6.6.0",
     "eslint-plugin-standard": "5.0.0",
     "eslint-plugin-vue": "7.20.0",
-    "file-loader": "6.2.0",
     "prettier": "1.19.1",
+    "rollup-plugin-visualizer": "7.3.0",
     "sass": "1.77.8",
-    "sass-loader": "10.5.2",
     "stylelint": "13.13.1",
     "stylelint-config-recess-order": "2.6.0",
     "stylelint-config-standard": "20.0.0",
-    "typescript": "3.9.10",
-    "vue-cli-plugin-i18n": "2.3.2",
-    "vue-template-compiler": "2.7.16",
-    "webpack-bundle-analyzer": "4.10.2"
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions"
-  ],
-  "jest": {
-    "preset": "@vue/cli-plugin-unit-jest/presets/typescript-and-babel",
-    "collectCoverage": true,
-    "collectCoverageFrom": [
-      "src/**/*.{ts,vue}"
-    ]
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
   },
   "engines": {
-    "node": "16.x"
+    "node": ">=22"
   },
   "stylelint": {
     "extends": [

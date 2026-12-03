@@ -2,6 +2,12 @@ import introJs from "intro.js";
 import "intro.js/introjs.css";
 import i18n from "./i18n";
 import { translations, SupportedLocale } from "./intro-translations";
+import logo from "@/assets/logo.svg";
+import googleIcon from "@/assets/google.svg";
+import markerFree from "@/assets/qr-spot-marker--free.svg";
+import markerNew from "@/assets/qr-spot-marker--new.svg";
+import markerUsed from "@/assets/qr-spot-marker--used.svg";
+import positionButton from "@/assets/position-button.svg";
 
 setTimeout(() => {
   const { locale } = i18n;
@@ -20,23 +26,23 @@ setTimeout(() => {
             {
               title: t.start.startTitle,
               intro: t.start.startIntro({
-                logo: `<img width='50%' src='${require("@/assets/logo.svg")}' style="display: block; margin: auto;"/>`
+                logo: `<img width='50%' src='${logo}' style="display: block; margin: auto;"/>`
               })
             },
             {
               title: t.start.mapTitle,
               element: document.querySelector(".vue-map-container"),
               intro: t.start.mapIntro({
-                icon: `<img src='${require("@/assets/google.svg")}'/>`
+                icon: `<img src='${googleIcon}'/>`
               })
             },
             {
               title: t.start.qrTitle,
               element: document.querySelector(".vue-map-container"),
               intro: t.start.qrIntro({
-                iconFree: `<img src='${require("@/assets/qr-spot-marker--free.svg")}' style='vertical-align: middle'/>`,
-                iconNew: `<img src='${require("@/assets/qr-spot-marker--new.svg")}' style='vertical-align: middle'/>`,
-                iconUsed: `<img src='${require("@/assets/qr-spot-marker--used.svg")}' style='vertical-align: middle'/>`
+                iconFree: `<img src='${markerFree}' style='vertical-align: middle'/>`,
+                iconNew: `<img src='${markerNew}' style='vertical-align: middle'/>`,
+                iconUsed: `<img src='${markerUsed}' style='vertical-align: middle'/>`
               })
             },
             {
@@ -51,7 +57,7 @@ setTimeout(() => {
               title: t.start.youTitle,
               element: document.querySelector("#position-button"),
               intro: t.start.youIntro({
-                icon: `<img src='${require("@/assets/position-button.svg")}' style='vertical-align: middle'/>`
+                icon: `<img src='${positionButton}' style='vertical-align: middle'/>`
               }),
               position: "top"
             },
