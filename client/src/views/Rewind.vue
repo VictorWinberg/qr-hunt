@@ -17,7 +17,7 @@
       />
       <button
         class="rewind__close"
-        :aria-label="$t('rewind.close')"
+        :aria-label="$t('common.close')"
         @click.stop="close"
       >
         <i class="fa fa-times"></i>
