@@ -2,130 +2,125 @@ import { EVENT_TYPE, QR_SPOT_PANEL, QR_SPOT_MODE } from "@/constants";
 import { api } from "@/utils/api";
 import Snackbar from "@/plugins/snackbar";
 import EventBus from "@/plugins/event-bus";
+import { defineStore } from "pinia";
+import { usePopupStore } from "./store-popup";
 
-export default {
-  namespaced: true,
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const emptyRecord = (): Record<string, any> => ({});
+
+export const useQRSpotStore = defineStore("qrSpot", {
   state: () => ({
-    map: null,
-    qrSpot: {},
+    map: null as google.maps.Map | null,
+    qrSpot: emptyRecord(),
     mode: QR_SPOT_MODE.VIEW,
     panel: QR_SPOT_PANEL.HIDE,
-    markers: []
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    markers: [] as any[]
   }),
-  mutations: {
-    setMap(state, value) {
-      state.map = value;
-    },
-    setMarkers(state, value) {
-      state.markers = value;
-    },
-    setQRSpot(state, value) {
-      state.qrSpot = value;
-    },
-    setMode(state, value) {
-      state.mode = value;
-    },
-    setModalState(state, value) {
-      state.panel = value;
-    }
-  },
   actions: {
-    async prompt({ state, commit, dispatch }, { qrcode }) {
-      if (state.mode === QR_SPOT_MODE.REPLACE_CODE) {
-        commit(
-          "popup/setPopup",
-          {
-            title: "Replace QR Code",
-            subtitle: "Do you want to replace a QR Code?",
-            options: [
-              {
-                name: "Replace",
-                type: "success",
-                action: async () => {
-                  commit("popup/setPopup", false, { root: true });
-                  commit("setMode", QR_SPOT_MODE.EDIT);
-                  dispatch("edit", { qrcode });
-                }
-              }
-            ]
-          },
-          { root: true }
-        );
-        return;
-      }
-
-      commit("setQRSpot", { qrcode });
-      commit(
-        "popup/setPopup",
-        {
-          title: "New QR Spot",
-          subtitle: "Do you want to create a QR Spot?",
+    setMap(value) {
+      this.map = value;
+    },
+    setMarkers(value) {
+      this.markers = value;
+    },
+    setQRSpot(value) {
+      this.qrSpot = value;
+    },
+    setMode(value) {
+      this.mode = value;
+    },
+    setModalState(value) {
+      this.panel = value;
+    },
+    async prompt({ qrcode }) {
+      if (this.mode === QR_SPOT_MODE.REPLACE_CODE) {
+        usePopupStore().setPopup({
+          title: "Replace QR Code",
+          subtitle: "Do you want to replace a QR Code?",
           options: [
             {
-              name: "Create",
+              name: "Replace",
               type: "success",
               action: async () => {
-                commit("popup/setPopup", false, { root: true });
-                commit("setMode", QR_SPOT_MODE.CREATE);
-                commit("setModalState", QR_SPOT_PANEL.SHOW_DETAILS);
-                dispatch("updateQrSpotLocation");
+                usePopupStore().setPopup(false);
+                this.setMode(QR_SPOT_MODE.EDIT);
+                this.edit({ qrcode });
               }
             }
           ]
-        },
-        { root: true }
-      );
-    },
-    select({ state, commit }, qrspot) {
-      state.map?.panTo(new google.maps.LatLng(qrspot.lat, qrspot.lng));
-      if (state.panel !== QR_SPOT_PANEL.SHOW_INFO) {
-        state.map?.setZoom(state.map.getZoom() + 2);
-        state.map?.setTilt(45);
+        });
+        return;
       }
-      commit("setQRSpot", qrspot);
-      commit("setModalState", QR_SPOT_PANEL.SHOW_INFO);
+
+      this.setQRSpot({ qrcode });
+      usePopupStore().setPopup({
+        title: "New QR Spot",
+        subtitle: "Do you want to create a QR Spot?",
+        options: [
+          {
+            name: "Create",
+            type: "success",
+            action: async () => {
+              usePopupStore().setPopup(false);
+              this.setMode(QR_SPOT_MODE.CREATE);
+              this.setModalState(QR_SPOT_PANEL.SHOW_DETAILS);
+              this.updateQrSpotLocation();
+            }
+          }
+        ]
+      });
     },
-    deselect({ state, commit }) {
-      if (state.panel !== QR_SPOT_PANEL.HIDE) {
-        state.map?.setZoom(state.map.getZoom() - 2);
-        state.map?.setTilt(0);
+    select(qrspot) {
+      this.map?.panTo(new google.maps.LatLng(qrspot.lat, qrspot.lng));
+      if (this.panel !== QR_SPOT_PANEL.SHOW_INFO) {
+        this.map?.setZoom(this.map.getZoom() + 2);
+        this.map?.setTilt(45);
       }
-      commit("setModalState", QR_SPOT_PANEL.HIDE);
-      commit("setMode", QR_SPOT_MODE.VIEW);
+      this.setQRSpot(qrspot);
+      this.setModalState(QR_SPOT_PANEL.SHOW_INFO);
     },
-    async create({ state, commit }, payload) {
+    deselect() {
+      if (this.panel !== QR_SPOT_PANEL.HIDE) {
+        this.map?.setZoom(this.map.getZoom() - 2);
+        this.map?.setTilt(0);
+      }
+      this.setModalState(QR_SPOT_PANEL.HIDE);
+      this.setMode(QR_SPOT_MODE.VIEW);
+    },
+    async create(payload) {
       const { data: qrspot, err } = await api.post("/api/qrspots", {
-        body: JSON.stringify({ ...state.qrSpot, ...payload })
+        body: JSON.stringify({ ...this.qrSpot, ...payload })
       });
       if (err) return;
       EventBus.$emit(EVENT_TYPE.QR_SPOTS_UPDATE);
-      commit("setQRSpot", qrspot);
-      commit("setMode", QR_SPOT_MODE.VIEW);
+      this.setQRSpot(qrspot);
+      this.setMode(QR_SPOT_MODE.VIEW);
     },
-    async edit({ state, commit }, payload) {
+    async edit(payload) {
       const { data: qrspot, err } = await api.put(
-        "/api/qrspots/" + state.qrSpot.id,
+        "/api/qrspots/" + this.qrSpot.id,
         {
-          body: JSON.stringify({ ...state.qrSpot, ...payload })
+          body: JSON.stringify({ ...this.qrSpot, ...payload })
         }
       );
       if (err) return;
       EventBus.$emit(EVENT_TYPE.QR_SPOTS_UPDATE);
-      commit("setQRSpot", qrspot);
-      commit("setMode", QR_SPOT_MODE.VIEW);
+      this.setQRSpot(qrspot);
+      this.setMode(QR_SPOT_MODE.VIEW);
     },
-    updateQrSpotLocation({ state, commit, dispatch }) {
-      commit("setQRSpot", { ...state.qrSpot, lat: undefined, lng: undefined });
+    updateQrSpotLocation() {
+      this.setQRSpot({ ...this.qrSpot, lat: undefined, lng: undefined });
 
       navigator.geolocation.getCurrentPosition(
         async ({ coords }): Promise<void> => {
-          const { qrSpot } = state;
+          const { qrSpot } = this;
           const { latitude: lat, longitude: lng } = coords;
-          commit("setQRSpot", { ...qrSpot, lat, lng });
+          this.setQRSpot({ ...qrSpot, lat, lng });
         },
         err => {
           Snackbar.err("GeolocationError: " + err.message + " - retrying ...");
-          dispatch("updateQrSpotLocation");
+          this.updateQrSpotLocation();
         },
         {
           timeout: 10 * 1000,
@@ -134,4 +129,4 @@ export default {
       );
     }
   }
-};
+});

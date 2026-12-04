@@ -57,7 +57,8 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapMutations } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useUserStore } from "@/store/store-user";
 import { EVENT_TYPE } from "@/constants";
 import { api } from "@/utils/api";
 import EventBus from "@/plugins/event-bus";
@@ -71,7 +72,7 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapState("user", ["leaderboard"]),
+    ...mapState(useUserStore, ["leaderboard"]),
     month() {
       if (this.period !== "month") return;
       return this.date.format("M");
@@ -95,7 +96,7 @@ export default Vue.extend({
     EventBus.$off(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchLeaderboard);
   },
   methods: {
-    ...mapMutations("user", ["setLeaderboard"]),
+    ...mapActions(useUserStore, ["setLeaderboard"]),
     async fetchLeaderboard() {
       const from = this.date.format("YYYY-MM-DD");
       const to = this.date.add(1, this.period).format("YYYY-MM-DD");

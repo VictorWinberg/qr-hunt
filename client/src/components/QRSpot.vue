@@ -40,7 +40,9 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapMutations } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useUserStore } from "@/store/store-user";
+import { useQRSpotStore } from "@/store/store-qr-spot";
 import { QR_SPOT_MODE, QR_SPOT_PANEL } from "@/constants";
 import QRSpotView from "./QRSpotView.vue";
 import QRSpotUpdate from "./QRSpotUpdate.vue";
@@ -59,12 +61,12 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapState("qrSpot", ["qrSpot", "mode", "panel"]),
-    ...mapState("user", ["user"]),
-    ...mapState({ userCoords: state => state.user.coords })
+    ...mapState(useQRSpotStore, ["qrSpot", "mode", "panel"]),
+    ...mapState(useUserStore, ["user"]),
+    ...mapState(useUserStore, { userCoords: "coords" })
   },
   methods: {
-    ...mapMutations("qrSpot", ["setMode", "setModalState"]),
+    ...mapActions(useQRSpotStore, ["setMode", "setModalState"]),
     edit() {
       this.setMode(QR_SPOT_MODE.EDIT);
     },

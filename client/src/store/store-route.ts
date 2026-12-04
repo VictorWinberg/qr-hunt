@@ -13,6 +13,9 @@ import {
   planRouteAlternativesByTime
 } from "@/route-planning/alternatives";
 import { RoutePlan, RouteSpot } from "@/route-planning/types";
+import { defineStore } from "pinia";
+import { useUserStore } from "./store-user";
+import { useQRSpotStore } from "./store-qr-spot";
 
 type RouteMode = "count" | "time";
 
@@ -35,153 +38,124 @@ function resolvePlanningEndpoints(
   return { start, end };
 }
 
-export default {
-  namespaced: true,
+export const useRouteStore = defineStore("route", {
   state: () => ({
     open: false,
-    mode: ROUTE_PLAN_MODE.COUNT,
-    countValue: ROUTE_PLAN_COUNT.default,
-    timeValue: ROUTE_PLAN_TIME.default,
-    plan: null,
-    alternatives: [],
+    mode: ROUTE_PLAN_MODE.COUNT as RouteMode,
+    countValue: ROUTE_PLAN_COUNT.default as number,
+    timeValue: ROUTE_PLAN_TIME.default as number,
+    plan: null as RoutePlan | null,
+    alternatives: [] as RoutePlan[],
     planIndex: 0,
-    warning: null,
-    start: null,
-    end: null
+    warning: null as string | null,
+    start: null as Coords | null,
+    end: null as Coords | null
   }),
-  mutations: {
-    setOpen(state, value: boolean) {
-      state.open = value;
+  actions: {
+    setOpen(value: boolean) {
+      this.open = value;
     },
-    toggleOpen(state) {
-      state.open = !state.open;
+    toggleOpen() {
+      this.open = !this.open;
     },
-    setMode(state, mode: RouteMode) {
-      state.mode = mode;
+    setMode(mode: RouteMode) {
+      this.mode = mode;
     },
-    setInputValue(state, value: number) {
-      switch (state.mode) {
+    setInputValue(value: number) {
+      switch (this.mode) {
         case ROUTE_PLAN_MODE.TIME:
-          state.timeValue = clamp(value, ROUTE_PLAN_TIME);
+          this.timeValue = clamp(value, ROUTE_PLAN_TIME);
           break;
         case ROUTE_PLAN_MODE.COUNT:
-          state.countValue = clamp(value, ROUTE_PLAN_COUNT);
+          this.countValue = clamp(value, ROUTE_PLAN_COUNT);
           break;
       }
     },
-    setAlternatives(state, alternatives: RoutePlan[]) {
-      state.alternatives = alternatives;
-      state.planIndex = 0;
-      state.plan = alternatives[0] || null;
+    setAlternatives(alternatives: RoutePlan[]) {
+      this.alternatives = alternatives;
+      this.planIndex = 0;
+      this.plan = alternatives[0] || null;
     },
-    setPlanIndex(state, index: number) {
-      if (!state.alternatives.length) return;
+    setPlanIndex(index: number) {
+      if (!this.alternatives.length) return;
       const next =
-        ((index % state.alternatives.length) + state.alternatives.length) %
-        state.alternatives.length;
-      state.planIndex = next;
-      state.plan = state.alternatives[next];
+        ((index % this.alternatives.length) + this.alternatives.length) %
+        this.alternatives.length;
+      this.planIndex = next;
+      this.plan = this.alternatives[next];
     },
-    setWarning(state, warning: string | null) {
-      state.warning = warning;
+    setWarning(warning: string | null) {
+      this.warning = warning;
     },
-    setStart(state, coords: Coords) {
-      state.start = { ...coords };
+    setStart(coords: Coords) {
+      this.start = { ...coords };
     },
-    setEnd(state, coords: Coords) {
-      state.end = { ...coords };
+    setEnd(coords: Coords) {
+      this.end = { ...coords };
     },
-    clear(state) {
-      state.plan = null;
-      state.alternatives = [];
-      state.planIndex = 0;
-      state.warning = null;
-    }
-  },
-  actions: {
-    toggleOpen({ commit }) {
-      commit("toggleOpen");
+    clear() {
+      this.plan = null;
+      this.alternatives = [];
+      this.planIndex = 0;
+      this.warning = null;
     },
-    close({ commit }) {
-      commit("setOpen", false);
+    close() {
+      this.setOpen(false);
     },
-    setMode({ commit }, mode: RouteMode) {
-      commit("setMode", mode);
-    },
-    setInputValue({ commit }, value: number) {
-      commit("setInputValue", value);
-    },
-    clear({ commit }) {
-      commit("clear");
-    },
-    seedEndpoints(
-      { state, commit },
-      { userCoords }: { userCoords: Coords | null }
-    ) {
+    seedEndpoints({ userCoords }: { userCoords: Coords | null }) {
       const coords = userCoordsToPoint(userCoords);
       if (!coords) return;
-      if (!state.start) {
-        commit("setStart", coords);
+      if (!this.start) {
+        this.setStart(coords);
       }
-      if (!state.end) {
-        commit("setEnd", coords);
+      if (!this.end) {
+        this.setEnd(coords);
       }
     },
-    setEndpoint(
-      { commit },
-      {
-        point,
-        coords
-      }: {
-        point: "start" | "end";
-        coords: Coords;
-      }
-    ) {
-      commit("clear");
-      if (point === "start") commit("setStart", coords);
-      else commit("setEnd", coords);
+    setEndpoint({ point, coords }: { point: "start" | "end"; coords: Coords }) {
+      this.clear();
+      if (point === "start") this.setStart(coords);
+      else this.setEnd(coords);
     },
-    prevAlternative({ state, commit }) {
-      commit("setPlanIndex", state.planIndex - 1);
+    prevAlternative() {
+      this.setPlanIndex(this.planIndex - 1);
     },
-    nextAlternative({ state, commit }) {
-      commit("setPlanIndex", state.planIndex + 1);
+    nextAlternative() {
+      this.setPlanIndex(this.planIndex + 1);
     },
-    plan(
-      { state, commit },
-      {
-        markers,
-        userCoords
-      }: { markers: RouteSpot[]; userCoords: Coords | null }
-    ) {
+    planRoute({
+      markers,
+      userCoords
+    }: {
+      markers: RouteSpot[];
+      userCoords: Coords | null;
+    }) {
       const gps = userCoordsToPoint(userCoords);
-      const { start, end } = resolvePlanningEndpoints(state, gps);
+      const { start, end } = resolvePlanningEndpoints(this, gps);
 
       if (!start || !end) {
         return;
       }
 
-      if (!state.start) {
-        commit("setStart", start);
+      if (!this.start) {
+        this.setStart(start);
       }
-      if (!state.end) {
-        commit("setEnd", end);
+      if (!this.end) {
+        this.setEnd(end);
       }
 
       const raw =
-        state.mode === ROUTE_PLAN_MODE.TIME
-          ? state.timeValue
-          : state.countValue;
+        this.mode === ROUTE_PLAN_MODE.TIME ? this.timeValue : this.countValue;
       const value = Math.max(1, Math.floor(raw) || 1);
 
       let alternatives: RoutePlan[] = [];
       let warning: string | null = null;
 
-      if (state.mode === ROUTE_PLAN_MODE.COUNT) {
+      if (this.mode === ROUTE_PLAN_MODE.COUNT) {
         alternatives = planRouteAlternativesByCount(markers, start, value, end);
         if (!alternatives.length) {
           Snackbar.warn(i18n.t("route-planner.empty-pool") as string);
-          commit("clear");
+          this.clear();
           return;
         }
         if (alternatives[0].stopCount < value) {
@@ -194,13 +168,13 @@ export default {
         alternatives = planRouteAlternativesByTime(markers, start, value, end);
         if (!alternatives.length) {
           Snackbar.warn(i18n.t("route-planner.time-too-short") as string);
-          commit("clear");
+          this.clear();
           return;
         }
       }
 
-      commit("setAlternatives", alternatives);
-      commit("setWarning", warning);
+      this.setAlternatives(alternatives);
+      this.setWarning(warning);
     }
   },
   getters: {
@@ -210,26 +184,28 @@ export default {
       range(ROUTE_PLAN_COUNT.min, ROUTE_PLAN_COUNT.max, ROUTE_PLAN_COUNT.step),
     timeSelectOptions: () =>
       range(ROUTE_PLAN_TIME.min, ROUTE_PLAN_TIME.max, ROUTE_PLAN_TIME.step),
-    selectOptions: (state, getters) =>
-      state.mode === ROUTE_PLAN_MODE.TIME
-        ? getters.timeSelectOptions
-        : getters.countSelectOptions,
-    effectiveStart: (state, _getters, rootState) => {
+    selectOptions(): number[] {
+      return this.mode === ROUTE_PLAN_MODE.TIME
+        ? this.timeSelectOptions
+        : this.countSelectOptions;
+    },
+    effectiveStart: (state): Coords | null => {
       if (state.plan) return state.plan.start;
       if (!state.open) return null;
       if (state.start) return state.start;
-      return userCoordsToPoint(rootState.user.coords);
+      return userCoordsToPoint(useUserStore().coords);
     },
-    effectiveEnd: (state, _getters, rootState) => {
+    effectiveEnd: (state): Coords | null => {
       if (state.plan) return state.plan.end;
       if (!state.open) return null;
       if (state.end) return state.end;
-      return userCoordsToPoint(rootState.user.coords);
+      return userCoordsToPoint(useUserStore().coords);
     },
-    routeEndpointsSame: (_state, getters) =>
-      coordsEqual(getters.effectiveStart, getters.effectiveEnd),
-    routeEndpointsDraggable: (state, _getters, rootState) =>
-      state.open && rootState.qrSpot.panel !== QR_SPOT_PANEL.SHOW_DETAILS,
+    routeEndpointsSame(): boolean {
+      return coordsEqual(this.effectiveStart, this.effectiveEnd);
+    },
+    routeEndpointsDraggable: (state): boolean =>
+      state.open && useQRSpotStore().panel !== QR_SPOT_PANEL.SHOW_DETAILS,
     routePath: state => {
       if (!state.plan || !state.plan.stops.length) return [];
       const { start, end, stops } = state.plan;
@@ -240,4 +216,4 @@ export default {
       ];
     }
   }
-};
+});

@@ -11,7 +11,8 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapMutations } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useUserStore } from "@/store/store-user";
 import { EVENT_TYPE } from "@/constants";
 import { api } from "@/utils/api";
 import EventBus from "@/plugins/event-bus";
@@ -19,7 +20,7 @@ import SignInGoogle from "@/components/SignInGoogle.vue";
 
 export default Vue.extend({
   components: { SignInGoogle },
-  computed: mapState("user", ["status", "isAuthenticated"]),
+  computed: mapState(useUserStore, ["status", "isAuthenticated"]),
   async created() {
     this.fetchUser();
     EventBus.$on(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchUser);
@@ -28,7 +29,7 @@ export default Vue.extend({
     EventBus.$off(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchUser);
   },
   methods: {
-    ...mapMutations("user", ["setAuth"]),
+    ...mapActions(useUserStore, ["setAuth"]),
     async fetchUser() {
       const user = await api.get("/api/user");
       if (user.err) return;

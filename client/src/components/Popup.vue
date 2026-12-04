@@ -27,13 +27,14 @@
 </template>
 
 <script>
-import { mapMutations, mapState } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { usePopupStore } from "@/store/store-popup";
 export default {
   computed: {
-    ...mapState("popup", ["popup"])
+    ...mapState(usePopupStore, ["popup"])
   },
   methods: {
-    ...mapMutations("popup", ["setPopup"])
+    ...mapActions(usePopupStore, ["setPopup"])
   }
 };
 </script>

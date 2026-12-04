@@ -128,7 +128,10 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapGetters, mapActions } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useUserStore } from "@/store/store-user";
+import { useQRSpotStore } from "@/store/store-qr-spot";
+import { useRouteStore } from "@/store/store-route";
 import {
   ROUTE_PLAN_COUNT,
   ROUTE_PLAN_MODE,
@@ -143,7 +146,7 @@ export default Vue.extend({
     return { ROUTE_PLAN_MODE };
   },
   computed: {
-    ...mapState("route", [
+    ...mapState(useRouteStore, [
       "open",
       "mode",
       "plan",
@@ -151,9 +154,9 @@ export default Vue.extend({
       "planIndex",
       "warning"
     ]),
-    ...mapState("qrSpot", ["markers"]),
-    ...mapGetters("route", ["inputValue", "selectOptions"]),
-    ...mapState({ userCoords: state => state.user.coords }),
+    ...mapState(useQRSpotStore, ["markers"]),
+    ...mapState(useRouteStore, ["inputValue", "selectOptions"]),
+    ...mapState(useUserStore, { userCoords: "coords" }),
     selectedOptionValue() {
       const options = this.selectOptions;
       const current = Number(this.inputValue);
@@ -174,15 +177,15 @@ export default Vue.extend({
     }
   },
   methods: {
-    ...mapActions("route", {
+    ...mapActions(useRouteStore, {
       setMode: "setMode",
       setInputValue: "setInputValue",
-      planRoute: "plan",
+      planRoute: "planRoute",
       clearRoute: "clear",
       prevAlternative: "prevAlternative",
       nextAlternative: "nextAlternative"
     }),
-    ...mapActions("qrSpot", ["select"]),
+    ...mapActions(useQRSpotStore, ["select"]),
     onSelectChange(event) {
       this.setInputValue(Number(event.target.value));
     },
