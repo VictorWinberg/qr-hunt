@@ -19,33 +19,30 @@
 import { defineComponent } from "vue";
 import { mapState } from "pinia";
 import { useUserStore } from "@/store/store-user";
-import { now } from "@/plugins/dayjs";
 import { isRewindSeason, rewindYear } from "@/utils/rewind";
 
 export default defineComponent({
   name: "RewindBanner",
   data() {
-    const date = { year: now().year(), month: now().month() };
-    const year = rewindYear(date);
+    const year = rewindYear();
     return {
       year,
-      inSeason: isRewindSeason(date),
-      dismissed: localStorage.getItem("rewindBanner") === String(year),
-      // Don't cover the intro tour
-      intro: Boolean(new URLSearchParams(window.location.search).get("intro"))
+      // Dismissed per edition, and never on top of the intro tour
+      hidden:
+        !isRewindSeason() ||
+        localStorage.getItem("rewindBanner") === String(year) ||
+        new URLSearchParams(window.location.search).has("intro")
     };
   },
   computed: {
     ...mapState(useUserStore, ["isAuthenticated"]),
     visible() {
-      return (
-        this.isAuthenticated && this.inSeason && !this.dismissed && !this.intro
-      );
+      return this.isAuthenticated && !this.hidden;
     }
   },
   methods: {
     dismiss() {
-      this.dismissed = true;
+      this.hidden = true;
       localStorage.setItem("rewindBanner", String(this.year));
     },
     open() {

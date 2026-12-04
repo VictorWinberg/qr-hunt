@@ -1,40 +1,3 @@
-/**
- * @swagger
- * components:
- *   schemas:
- *     Rewind:
- *       properties:
- *         year:
- *           type: integer
- *         years:
- *           type: array
- *           items:
- *             type: integer
- *         is_complete:
- *           type: boolean
- *         low_activity:
- *           type: boolean
- *         shards:
- *           type: integer
- *         rank:
- *           type: integer
- *         players:
- *           type: integer
- *         distinct_spots:
- *           type: integer
- *         longest_streak:
- *           type: integer
- *         distance:
- *           type: integer
- *           description: Metres between consecutive collected spots
- *         spots_created:
- *           type: integer
- *         collected_by_others:
- *           type: integer
- *         player_type:
- *           type: string
- */
-
 const { TZ } = require("../dayjs");
 
 // created_at is a timestamp without time zone, written by NOW() in the
@@ -42,9 +5,10 @@ const { TZ } = require("../dayjs");
 const local = column =>
   `((${column} AT TIME ZONE current_setting('TimeZone')) AT TIME ZONE '${TZ}')`;
 
-const inYear = (column, param) => `
-  ${local(column)} >= make_timestamp(${param}, 1, 1, 0, 0, 0)
-  AND ${local(column)} < make_timestamp(${param} + 1, 1, 1, 0, 0, 0)`;
+// $2 is the year
+const inYear = column => `
+  ${local(column)} >= make_timestamp($2, 1, 1, 0, 0, 0)
+  AND ${local(column)} < make_timestamp($2 + 1, 1, 1, 0, 0, 0)`;
 
 module.exports = db => ({
   getShards: async (userId, year) => {
@@ -54,59 +18,42 @@ module.exports = db => ({
           qrshards.qrspot_id, qrspots.title, qrspots.lat, qrspots.lng
         FROM qrshards
         LEFT JOIN qrspots ON qrspots.id = qrshards.qrspot_id
-        WHERE qrshards.user_id = $1 AND ${inYear("qrshards.created_at", "$2")}
+        WHERE qrshards.user_id = $1 AND ${inYear("qrshards.created_at")}
         ORDER BY qrshards.created_at, qrshards.id`;
 
     const { rows, err } = await db.query(sql, [userId, year]);
     return { shards: rows, err };
   },
 
-  getRank: async (userId, year) => {
+  getSummary: async (userId, year) => {
     const sql = `
         WITH counts AS (
           SELECT user_id, COUNT(*) AS shards
           FROM qrshards
-          WHERE user_id IS NOT NULL AND ${inYear("created_at", "$2")}
+          WHERE user_id IS NOT NULL AND ${inYear("created_at")}
           GROUP BY user_id
         )
-        SELECT CAST(COUNT(*) AS int) AS players,
-          CAST(1 + COUNT(*) FILTER (
-            WHERE shards > (SELECT shards FROM counts WHERE user_id = $1)
-          ) AS int) AS rank
-        FROM counts`;
-
-    const { rows, err } = await db.query(sql, [userId, year]);
-    return { ...rows[0], err };
-  },
-
-  getCreated: async (userId, year) => {
-    const sql = `
         SELECT
-          (SELECT CAST(COUNT(*) AS int)
-            FROM qrspots
-            WHERE owner_id = $1 AND ${inYear("created_at", "$2")}
+          (SELECT CAST(COUNT(*) AS int) FROM counts) AS players,
+          (SELECT CAST(COUNT(*) + 1 AS int) FROM counts
+            WHERE shards > (SELECT shards FROM counts WHERE user_id = $1)
+          ) AS rank,
+          (SELECT CAST(COUNT(*) AS int) FROM qrspots
+            WHERE owner_id = $1 AND ${inYear("created_at")}
           ) AS spots_created,
-          (SELECT CAST(COUNT(*) AS int)
-            FROM qrshards
+          (SELECT CAST(COUNT(*) AS int) FROM qrshards
             JOIN qrspots ON qrspots.id = qrshards.qrspot_id
             WHERE qrspots.owner_id = $1
             AND qrshards.user_id IS DISTINCT FROM $1
-            AND ${inYear("qrshards.created_at", "$2")}
-          ) AS collected_by_others`;
+            AND ${inYear("qrshards.created_at")}
+          ) AS collected_by_others,
+          ARRAY(
+            SELECT DISTINCT
+              CAST(EXTRACT(YEAR FROM ${local("created_at")}) AS int)
+            FROM qrshards WHERE user_id = $1 ORDER BY 1 DESC
+          ) AS years`;
 
     const { rows, err } = await db.query(sql, [userId, year]);
-    return { ...rows[0], err };
-  },
-
-  getYears: async userId => {
-    const sql = `
-        SELECT DISTINCT
-          CAST(EXTRACT(YEAR FROM ${local("created_at")}) AS int) AS year
-        FROM qrshards
-        WHERE user_id = $1
-        ORDER BY year DESC`;
-
-    const { rows, err } = await db.query(sql, [userId]);
-    return { years: rows.map(({ year }) => year), err };
+    return { summary: rows[0], err };
   }
 });

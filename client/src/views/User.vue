@@ -94,7 +94,6 @@ import UserAchievements from "@/components/UserAchievements.vue";
 import UserLeaderboard from "@/components/UserLeaderboard.vue";
 import UserSettings from "@/components/UserSettings.vue";
 import Flame from "@/components/Flame.vue";
-import { now } from "@/plugins/dayjs";
 import { rewindYear } from "@/utils/rewind";
 
 export default defineComponent({
@@ -116,9 +115,7 @@ export default defineComponent({
     isMe() {
       return this.$route.name === "User";
     },
-    rewindYear() {
-      return rewindYear({ year: now().year(), month: now().month() });
-    }
+    rewindYear
   },
   watch: {
     $route: ["setTabs", "fetchUser"]

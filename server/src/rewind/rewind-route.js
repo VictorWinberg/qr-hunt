@@ -1,6 +1,5 @@
 const { now } = require("../dayjs");
-const { computeStats } = require("./rewind-stats");
-const playerType = require("./rewind-player-type");
+const rewindStats = require("./rewind-stats");
 
 const FIRST_YEAR = 2020;
 
@@ -20,12 +19,6 @@ module.exports = ({ app, db, isLoggedIn }) => {
    *         schema:
    *           type: integer
    *         required: true
-   *     responses:
-   *       200:
-   *         content:
-   *           application/json:
-   *             schema:
-   *               $ref: '#/components/schemas/Rewind'
    */
 
   app.get("/api/rewind/:year", isLoggedIn, async (req, res, next) => {
@@ -38,30 +31,16 @@ module.exports = ({ app, db, isLoggedIn }) => {
       return res.status(400).send("Incorrect year");
     }
 
-    // One shared pg client: run the queries one at a time
-    const shards = await Rewind.getShards(user.id, year);
-    const rank = await Rewind.getRank(user.id, year);
-    const created = await Rewind.getCreated(user.id, year);
-    const years = await Rewind.getYears(user.id);
-    const err = shards.err || rank.err || created.err || years.err;
+    const { shards, err } = await Rewind.getShards(user.id, year);
     if (err) return next(err);
-
-    const { shares, ...stats } = computeStats(shards.shards);
-    const { spots_created, collected_by_others } = created;
+    const { summary, err: err2 } = await Rewind.getSummary(user.id, year);
+    if (err2) return next(err2);
 
     return res.send({
       year,
-      years: years.years,
       is_complete: year < currentYear,
-      ...stats,
-      rank: stats.shards ? rank.rank : null,
-      players: rank.players,
-      spots_created,
-      collected_by_others,
-      // Too little to go on for a label
-      player_type: stats.low_activity
-        ? null
-        : playerType({ ...stats, ...created, shares })
+      ...summary,
+      ...rewindStats(shards, summary)
     });
   });
 };
