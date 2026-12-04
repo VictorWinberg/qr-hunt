@@ -15,6 +15,21 @@
  *           format: email
  *         photo:
  *           type: string
+ *         locale:
+ *           type: string
+ *         is_admin:
+ *           type: boolean
+ *     PublicUser:
+ *       description: A user as seen by other users, without private fields
+ *       properties:
+ *         id:
+ *           type: integer
+ *         username:
+ *           type: string
+ *         name:
+ *           type: string
+ *         photo:
+ *           type: string
  */
 
 const { keyValuePairs } = require("../utils");

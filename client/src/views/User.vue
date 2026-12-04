@@ -1,13 +1,15 @@
 <template>
   <div ref="userWrapper" class="user-wrapper">
     <div>
-      <div class="user-header">
+      <div class="user-header" :class="{ 'user-header--public': !isMe }">
         <div
           class="user-header__photo async async--img"
           :style="{ backgroundImage: `url(${user.photo})` }"
         ></div>
         <h1 class="user-header__title async async--text">{{ user.name }}</h1>
-        <p class="user-header__email async async--text">{{ user.email }}</p>
+        <p v-if="isMe" class="user-header__email async async--text">
+          {{ user.email }}
+        </p>
       </div>
 
       <div class="user-xp">
@@ -350,6 +352,11 @@ export default defineComponent({
 
   .user-header__photo {
     margin: 0 1rem 0 auto;
+  }
+
+  .user-header--public .user-header__title {
+    grid-row: top / bottom;
+    align-self: center;
   }
 }
 </style>
