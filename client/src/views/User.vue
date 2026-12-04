@@ -41,6 +41,10 @@
             <img height="100%" src="@/assets/fire.svg" />
           </div>
         </div>
+        <router-link v-if="isMe" to="/rewind" class="user-rewind">
+          <i class="fa fa-backward"></i>
+          {{ $t("rewind.title", { year: rewindYear }) }}
+        </router-link>
       </div>
     </div>
 
@@ -90,6 +94,7 @@ import UserAchievements from "@/components/UserAchievements.vue";
 import UserLeaderboard from "@/components/UserLeaderboard.vue";
 import UserSettings from "@/components/UserSettings.vue";
 import Flame from "@/components/Flame.vue";
+import { rewindYear } from "@/utils/rewind";
 
 export default defineComponent({
   components: {
@@ -105,6 +110,12 @@ export default defineComponent({
       tabContentHeight: 0,
       tabs: []
     };
+  },
+  computed: {
+    isMe() {
+      return this.$route.name === "User";
+    },
+    rewindYear
   },
   watch: {
     $route: ["setTabs", "fetchUser"]
@@ -238,6 +249,17 @@ export default defineComponent({
   -webkit-text-fill-color: $white;
   -webkit-text-stroke-width: 1px;
   -webkit-text-stroke-color: $black;
+}
+
+.user-rewind {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  margin-top: 1rem;
+  font-weight: bold;
+  color: $primary-color;
+  text-decoration: none;
+  background: $light-brand-color;
+  border-radius: 2rem;
 }
 
 .user-header {

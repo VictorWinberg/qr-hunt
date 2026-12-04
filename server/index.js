@@ -75,6 +75,7 @@ require("./src/qrshard/qrshard-route")(props);
 require("./src/qrcode/qrcode-route")(props);
 require("./src/scan/scan-route")(props);
 require("./src/user/user-route")(props);
+require("./src/rewind/rewind-route")(props);
 
 // achievements
 app.use((err, req, res, next) => achievements(err, req, res, next));

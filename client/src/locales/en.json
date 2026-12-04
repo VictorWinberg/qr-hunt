@@ -41,6 +41,85 @@
     "title": "Leaderboard",
     "total": "All time"
   },
+  "rewind": {
+    "title": "Rewind {year}",
+    "banner": "Your {year} Rewind is here",
+    "open": "Watch",
+    "close": "Close",
+    "tap-hint": "Tap to continue",
+    "so-far": "so far",
+    "other-years": "Other years:",
+    "go-hunting": "Go hunting",
+    "intro-kicker": "QR Hunt Rewind",
+    "intro-text": "A look back at your year of hunting",
+    "shards-kicker": "You went hunting",
+    "shards-label": "shards collected",
+    "rank": "That puts you at #{rank} of {players} players",
+    "rank-label": "rank this year",
+    "spots-kicker": "You got around",
+    "spots-label": "different spots",
+    "favourite-spot": "Your favourite was {title}, collected {count} times",
+    "months-kicker": "Your year, month by month",
+    "busiest-month": "{month} was your busiest month",
+    "rhythm-kicker": "Your rhythm",
+    "day-part": {
+      "morning": "Morning hunter",
+      "day": "Daytime hunter",
+      "evening": "Evening hunter",
+      "night": "Night hunter"
+    },
+    "favourite-weekday": "Favourite day: {weekday}",
+    "favourite-hour": "Favourite hour: {hour}",
+    "streak-kicker": "You kept it going",
+    "streak-label": "days in a row",
+    "busiest-day": "Busiest day: {date}, with {count} shards",
+    "best-day-kicker": "Your biggest day",
+    "best-day-label": "shards in one day",
+    "distance-kicker": "You covered ground",
+    "distance-label": "km between spots",
+    "distance-text": "Measured in a straight line from one spot to the next",
+    "creator-kicker": "You gave back",
+    "creator-label": "collections by others at your spots",
+    "spots-created": "New spots you created this year: {count}",
+    "type-kicker": "Your player type",
+    "types": {
+      "architect": {
+        "name": "The Architect",
+        "text": "Others hunt at your spots more than you hunt yourself"
+      },
+      "night-owl": {
+        "name": "The Night Owl",
+        "text": "The best shards come out after dark"
+      },
+      "early-bird": {
+        "name": "The Early Bird",
+        "text": "You collect before most people are awake"
+      },
+      "streaker": {
+        "name": "The Streaker",
+        "text": "Day after day, you kept showing up"
+      },
+      "explorer": {
+        "name": "The Explorer",
+        "text": "Always on the way to a spot you have not seen"
+      },
+      "regular": {
+        "name": "The Regular",
+        "text": "You know your favourite spot by heart"
+      },
+      "weekend-warrior": {
+        "name": "The Weekend Warrior",
+        "text": "Weekdays are for rest, weekends are for hunting"
+      },
+      "hunter": {
+        "name": "The Hunter",
+        "text": "A bit of everything, all year round"
+      }
+    },
+    "first-shard": "It all started on {date}",
+    "low-text": "A quiet {year}. The spots are still out there.",
+    "zero-text": "No shards in {year} yet. The spots are waiting."
+  },
   "route-planner": {
     "title": "Route planner",
     "mode-count": "Spots",
