@@ -172,6 +172,7 @@
   },
   "user": {
     "experience-points": "xp",
+    "month-stats": "#{rank} denna månad · {count} skärva | #{rank} denna månad · {count} skärvor",
     "member-since": "Jagar sedan {date}"
   }
 }
