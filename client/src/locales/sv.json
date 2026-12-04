@@ -73,6 +73,8 @@
     "streak-kicker": "Du höll i gång",
     "streak-label": "dagar i rad",
     "busiest-day": "Flitigaste dagen: {date}, med {count} skärvor",
+    "best-day-kicker": "Din största dag",
+    "best-day-label": "skärvor på en dag",
     "distance-kicker": "Du rörde på dig",
     "distance-label": "km mellan platser",
     "distance-text": "Mätt fågelvägen från en plats till nästa",

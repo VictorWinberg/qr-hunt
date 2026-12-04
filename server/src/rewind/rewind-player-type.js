@@ -2,8 +2,9 @@
 // The thresholds are a first guess: tune them here.
 const RULES = [
   {
+    // Counts all owned spots, also the ones created in earlier years
     type: "architect",
-    test: s => s.spots_created >= 3 && s.collected_by_others > s.shards
+    test: s => s.collected_by_others >= 20 && s.collected_by_others > s.shards
   },
   { type: "night-owl", test: s => s.shares.night >= 0.4 },
   { type: "early-bird", test: s => s.shares.early >= 0.4 },

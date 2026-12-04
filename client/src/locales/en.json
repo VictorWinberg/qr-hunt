@@ -73,6 +73,8 @@
     "streak-kicker": "You kept it going",
     "streak-label": "days in a row",
     "busiest-day": "Busiest day: {date}, with {count} shards",
+    "best-day-kicker": "Your biggest day",
+    "best-day-label": "shards in one day",
     "distance-kicker": "You covered ground",
     "distance-label": "km between spots",
     "distance-text": "Measured in a straight line from one spot to the next",

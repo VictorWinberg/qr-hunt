@@ -73,6 +73,8 @@
     "streak-kicker": "Mantuviste el ritmo",
     "streak-label": "días seguidos",
     "busiest-day": "Día más activo: {date}, con {count} fragmentos",
+    "best-day-kicker": "Tu mejor día",
+    "best-day-label": "fragmentos en un día",
     "distance-kicker": "Recorriste terreno",
     "distance-label": "km entre lugares",
     "distance-text": "Medido en línea recta de un lugar al siguiente",

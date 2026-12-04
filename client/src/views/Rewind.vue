@@ -98,6 +98,8 @@ import { api } from "@/utils/api";
 import dayjs, { now } from "@/plugins/dayjs";
 import { formatHour, formatKm, rewindYear } from "@/utils/rewind";
 
+const MIN_STREAK = 3;
+
 export default defineComponent({
   name: "Rewind",
   data() {
@@ -188,19 +190,29 @@ export default defineComponent({
             t("rewind.favourite-hour", { hour: formatHour(r.favouriteHour) })
           ]
         },
-        {
-          id: "streak",
-          theme: "red",
-          kicker: t("rewind.streak-kicker"),
-          value: r.longestStreak,
-          label: t("rewind.streak-label"),
-          lines: [
-            t("rewind.busiest-day", {
-              date: this.formatDate(r.busiestDay.date),
-              count: r.busiestDay.count
-            })
-          ]
-        }
+        // A streak of a day or two is nothing to brag about: show the best day
+        r.longestStreak >= MIN_STREAK
+          ? {
+              id: "streak",
+              theme: "red",
+              kicker: t("rewind.streak-kicker"),
+              value: r.longestStreak,
+              label: t("rewind.streak-label"),
+              lines: [
+                t("rewind.busiest-day", {
+                  date: this.formatDate(r.busiestDay.date),
+                  count: r.busiestDay.count
+                })
+              ]
+            }
+          : {
+              id: "streak",
+              theme: "red",
+              kicker: t("rewind.best-day-kicker"),
+              value: r.busiestDay.count,
+              label: t("rewind.best-day-label"),
+              lines: [this.formatDate(r.busiestDay.date)]
+            }
       );
 
       if (r.distance > 0) {
@@ -266,7 +278,9 @@ export default defineComponent({
         { value: r.shards, label: t("rewind.shards-label") },
         { value: `#${r.rank}`, label: t("rewind.rank-label") },
         { value: r.distinctSpots, label: t("rewind.spots-label") },
-        { value: r.longestStreak, label: t("rewind.streak-label") },
+        r.longestStreak >= MIN_STREAK
+          ? { value: r.longestStreak, label: t("rewind.streak-label") }
+          : { value: r.busiestDay.count, label: t("rewind.best-day-label") },
         { value: this.km, label: t("rewind.distance-label") },
         {
           value: t(`rewind.types.${r.playerType}.name`),
