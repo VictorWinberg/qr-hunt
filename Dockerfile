@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM node:22.23.3-alpine AS build-client
+FROM --platform=$BUILDPLATFORM node:22.23.5-alpine AS build-client
 
 WORKDIR /app/client
 
@@ -12,14 +12,14 @@ ENV VITE_APP_GOOGLE_API_KEY=$VITE_APP_GOOGLE_API_KEY
 ENV VITE_APP_VERSION=$VITE_APP_VERSION
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM node:22.23.3-alpine AS build-server
+FROM --platform=$BUILDPLATFORM node:22.23.5-alpine AS build-server
 
 WORKDIR /app/server
 
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
 
-FROM node:22.23.3-alpine
+FROM node:22.23.5-alpine
 
 WORKDIR /app
 

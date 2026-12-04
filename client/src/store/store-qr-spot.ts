@@ -76,7 +76,8 @@ export const useQRSpotStore = defineStore("qrSpot", {
     select(qrspot) {
       this.map?.panTo(new google.maps.LatLng(qrspot.lat, qrspot.lng));
       if (this.panel !== QR_SPOT_PANEL.SHOW_INFO) {
-        this.map?.setZoom(this.map.getZoom() + 2);
+        const zoom = this.map?.getZoom();
+        if (zoom !== undefined) this.map?.setZoom(zoom + 2);
         this.map?.setTilt(45);
       }
       this.setQRSpot(qrspot);
@@ -84,7 +85,8 @@ export const useQRSpotStore = defineStore("qrSpot", {
     },
     deselect() {
       if (this.panel !== QR_SPOT_PANEL.HIDE) {
-        this.map?.setZoom(this.map.getZoom() - 2);
+        const zoom = this.map?.getZoom();
+        if (zoom !== undefined) this.map?.setZoom(zoom - 2);
         this.map?.setTilt(0);
       }
       this.setModalState(QR_SPOT_PANEL.HIDE);

@@ -1,11 +1,11 @@
 {
-  "extends": ["config:base", "group:allNonMajor", ":pinAllExceptPeerDependencies"],
+  "extends": ["config:recommended", "group:allNonMajor", ":pinAllExceptPeerDependencies"],
   "timezone": "Europe/Stockholm",
-  "schedule": "every 3 months on the first day of the month",
+  "schedule": ["every 3 months on the first day of the month"],
   "vulnerabilityAlerts": {
     "groupName": "GitHub Vulnerability Alerts",
     "labels": ["Type: Security"],
-    "schedule": "every 3 months on the first day of the month"
+    "schedule": ["every 3 months on the first day of the month"]
   },
   "packageRules": [
     {

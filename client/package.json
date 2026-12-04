@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@sentry/vue": "11.23.0",
-    "dayjs": "1.11.20",
+    "dayjs": "1.11.23",
     "intro.js": "4.3.0",
     "pinia": "3.0.4",
     "qr-scanner": "1.4.2",
@@ -23,7 +23,7 @@
     "vue3-google-map": "0.27.2"
   },
   "devDependencies": {
-    "@types/googlemaps": "3.43.3",
+    "@types/google.maps": "3.67.0",
     "@types/qrcode": "1.5.6",
     "@vitejs/plugin-vue": "6.1.1",
     "@vue/eslint-config-prettier": "10.2.0",
