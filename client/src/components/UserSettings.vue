@@ -24,6 +24,10 @@
         </select>
       </div>
 
+      <router-link v-if="user.isAdmin" to="/admin" class="admin-link">
+        {{ $t("settings.admin-option") }}
+      </router-link>
+
       <a href="/auth/logout" class="log-out">
         {{ $t("settings.logout-option") }}
       </a>
@@ -117,6 +121,7 @@ export default {
 .select-language,
 .user-remove,
 .help-me,
+.admin-link,
 .log-out {
   position: relative;
   display: block;
@@ -130,6 +135,7 @@ export default {
 
 .select-language,
 .help-me,
+.admin-link,
 .log-out {
   background: $grey-800;
 }

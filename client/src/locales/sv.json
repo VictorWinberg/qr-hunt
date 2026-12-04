@@ -2,6 +2,29 @@
   "achievements": {
     "title": "Utmärkelser"
   },
+  "admin": {
+    "title": "QR-koder",
+    "summary": "{total} koder · {unused} oanvända · {linked} kopplade",
+    "generate-label": "Nya koder",
+    "generate": "Skapa",
+    "print-unused": "Skriv ut oanvända ({count})",
+    "print-selected": "Skriv ut valda ({count})",
+    "filter-all": "Alla",
+    "filter-unused": "Oanvända",
+    "filter-linked": "Kopplade",
+    "empty": "Inga QR-koder här",
+    "select-all": "Välj alla",
+    "table-code": "Kod",
+    "table-spot": "Plats",
+    "state-unused": "Oanvänd",
+    "state-active": "Aktiv",
+    "state-inactive": "Inaktiv",
+    "state-missing": "Försvunnen",
+    "show-on-map": "Visa på kartan",
+    "print-back": "Tillbaka",
+    "print-count": "{count} koder",
+    "print": "Skriv ut"
+  },
   "common": {
     "delete": "Ta bort",
     "month-names": [
@@ -162,6 +185,7 @@
     "title": "QR Scanner"
   },
   "settings": {
+    "admin-option": "Hantera QR-koder",
     "delete-account-option": "Avsluta konto",
     "help-option": "Hjälp",
     "browser-language": "Webbläsarens språk",
