@@ -10,11 +10,7 @@
         ></i>
       </span>
     </div>
-    <img
-      id="qrcode"
-      :src="require('@/assets/qr-scanner-button.svg')"
-      @click="qrscan()"
-    />
+    <img id="qrcode" src="@/assets/qr-scanner-button.svg" @click="qrscan()" />
   </footer>
 </template>
 

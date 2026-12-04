@@ -38,7 +38,7 @@
             <span class="user-xp__text">
               {{ user.maxStreak }}
             </span>
-            <img height="100%" :src="require('@/assets/fire.svg')" />
+            <img height="100%" src="@/assets/fire.svg" />
           </div>
         </div>
       </div>
@@ -86,9 +86,9 @@
 import Vue from "vue";
 import { api } from "@/utils/api";
 import { hashColor } from "@/utils/color";
-import UserAchievements from "@/components/UserAchievements";
-import UserLeaderboard from "@/components/UserLeaderboard";
-import UserSettings from "@/components/UserSettings";
+import UserAchievements from "@/components/UserAchievements.vue";
+import UserLeaderboard from "@/components/UserLeaderboard.vue";
+import UserSettings from "@/components/UserSettings.vue";
 import Flame from "@/components/Flame.vue";
 
 export default Vue.extend({

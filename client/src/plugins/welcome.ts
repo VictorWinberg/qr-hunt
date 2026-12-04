@@ -2,6 +2,7 @@ import dayjs, { now } from "@/plugins/dayjs";
 import Snackbar from "@/plugins/snackbar";
 import { EVENT_TYPE } from "@/constants";
 import EventBus from "./event-bus";
+import logo from "@/assets/logo.svg";
 
 const delay = 3 * 1000;
 
@@ -37,7 +38,7 @@ const welcome = () => {
       <i class="fal fa-grin-hearts"></i>
       <br/>
       <h3>Let the QR-Hunt begin! <i class="fas fa-helmet-battle"></i> <i class="fas fa-fist-raised"></i></h3>
-      <img width='25%' src='${require("@/assets/logo.svg")}'/>
+      <img width='25%' src="${logo}"/>
     `,
     textColor: "black",
     actionText: "enter <i class='far fa-swords'></i>",

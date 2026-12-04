@@ -7,7 +7,7 @@ const publicKey = "785c1ccde4314c398c91d4b78e9ae3ee";
 const domain = "o1006021.ingest.sentry.io";
 const projectId = "5966493";
 
-if (process.env.NODE_ENV === "production") {
+if (import.meta.env.PROD) {
   Sentry.init({
     Vue,
     dsn: `https://${publicKey}@${domain}/${projectId}`,

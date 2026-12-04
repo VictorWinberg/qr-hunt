@@ -64,11 +64,7 @@
       <div v-else>
         {{ $t("qr-spot.loading-coordinates") }}
         <br />
-        <img
-          alt="Loading..."
-          class="spinner-icon"
-          :src="require('@/assets/spinner.svg')"
-        />
+        <img alt="Loading..." class="spinner-icon" src="@/assets/spinner.svg" />
       </div>
       <br />
       <a class="replaceQRCode" @click="replaceQRCode">

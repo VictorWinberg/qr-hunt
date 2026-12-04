@@ -10,7 +10,7 @@
           style="width: 18px; height: 18px;"
           class="abcRioButtonSvgImageWithFallback abcRioButtonIconImage abcRioButtonIconImage18"
         >
-          <img alt="Google Logo" :src="require('@/assets/google.svg')" />
+          <img alt="Google Logo" src="@/assets/google.svg" />
         </div>
       </div>
       <span

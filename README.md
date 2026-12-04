@@ -4,8 +4,7 @@
 
 ## Prerequisite
 
-- Node v22 (for backend)
-- Node v16 (for frontend)
+- Node v22
 - Postgres v11
 
 ## Environment variables
