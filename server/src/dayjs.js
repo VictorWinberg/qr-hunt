@@ -17,4 +17,12 @@ function now() {
   return dayjs().tz(TZ);
 }
 
-module.exports = { dayjs, TZ, parse, now };
+function hasAnniversaryPassed(since, date = now()) {
+  if (!since) return false;
+  const start = parse(since);
+  const years = date.year() - start.year();
+  if (years < 1) return false;
+  return !date.isBefore(start.add(years, "year"), "day");
+}
+
+module.exports = { dayjs, TZ, parse, now, hasAnniversaryPassed };
