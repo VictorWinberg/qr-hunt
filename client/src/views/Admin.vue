@@ -1,12 +1,12 @@
 <template>
   <div class="admin">
-    <div v-if="!step" class="admin__manage">
+    <div v-if="!creating" class="admin__manage">
       <h1>{{ $t("admin.title") }}</h1>
       <p class="admin__muted">
         {{ $t("admin.summary", { total: qrcodes.length, unused, linked }) }}
       </p>
 
-      <button class="admin__button active" @click="step = 1">
+      <button class="admin__button active" @click="startNew">
         <i class="fas fa-plus"></i> {{ $t("admin.new") }}
       </button>
 
@@ -23,21 +23,11 @@
         </thead>
         <tbody v-for="[date, codes] in batches" :key="date">
           <tr>
-            <th class="admin__muted" colspan="2">
+            <th class="admin__muted" colspan="3">
               {{
                 $t("admin.batch", { date, count: codes.length }, codes.length)
               }}
             </th>
-            <td class="admin__actions">
-              <button
-                class="admin__icon-button"
-                :title="$t('admin.reprint')"
-                :aria-label="$t('admin.reprint')"
-                @click="reprint(codes)"
-              >
-                <i class="fas fa-print"></i>
-              </button>
-            </td>
           </tr>
           <tr v-for="{ uuid, qrspot } in codes" :key="uuid">
             <td>
@@ -54,7 +44,7 @@
                 {{ $t(`admin.state-${state}`) }}
               </span>
             </td>
-            <td class="admin__actions">
+            <td>
               <button
                 v-if="qrspot && qrspot.active"
                 class="admin__icon-button"
@@ -64,77 +54,56 @@
               >
                 <i class="fas fa-map-marker-alt"></i>
               </button>
-              <button
-                class="admin__icon-button"
-                :title="$t('admin.reprint')"
-                :aria-label="$t('admin.reprint')"
-                @click="reprint([{ uuid }])"
-              >
-                <i class="fas fa-print"></i>
-              </button>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- New codes: choose an amount, print them, then publish them.
-         Reprinting existing codes only shows the sheet. -->
+    <!-- New codes are previewed, printed and published on one screen. -->
     <div v-else class="admin-flow">
-      <div class="admin-flow__toolbar">
-        <ol v-if="!reprinting" class="admin-flow__steps">
-          <li
-            v-for="(name, index) in ['amount', 'print', 'publish']"
-            :key="name"
-            :class="{ active: step === index + 1 }"
-          >
-            {{ $t(`admin.step-${name}`) }}
-          </li>
-        </ol>
-        <div class="admin__row">
-          <button class="admin__button" @click="cancel">
-            {{ $t("admin.cancel") }}
-          </button>
-          <button
-            v-if="step === 1"
-            class="admin__button active"
-            :disabled="!validCount"
-            @click="createDrafts"
-          >
-            {{ $t("admin.next") }}
-          </button>
-          <button
-            v-else
-            class="admin__button"
-            :class="{ active: step === 2 }"
-            @click="printDrafts"
-          >
-            <i class="fas fa-print"></i> {{ $t("admin.print") }}
-          </button>
-          <button
-            v-if="step === 3"
-            class="admin__button active"
-            :disabled="publishing"
-            @click="publish"
-          >
-            {{ $t("admin.publish", { count: drafts.length }) }}
-          </button>
-        </div>
-      </div>
-
-      <form v-if="step === 1" class="admin__row" @submit.prevent="createDrafts">
-        <label for="admin-count">{{ $t("admin.amount-label") }}</label>
+      <div class="admin-flow__toolbar admin__row">
+        <button class="admin__button" @click="cancel">
+          {{ $t("admin.cancel") }}
+        </button>
+        <button
+          class="admin__button"
+          :disabled="count <= 1"
+          aria-label="-"
+          @click="count--"
+        >
+          <i class="fas fa-minus"></i>
+        </button>
         <input
-          id="admin-count"
           v-model.number="count"
           class="admin__count"
           type="number"
           inputmode="numeric"
           min="1"
           :max="MAX_CODES"
+          :aria-label="$t('admin.amount-label')"
         />
-      </form>
-      <div v-else class="admin-flow__sheet">
+        <button
+          class="admin__button"
+          :disabled="count >= MAX_CODES"
+          aria-label="+"
+          @click="count++"
+        >
+          <i class="fas fa-plus"></i>
+        </button>
+        <button class="admin__button" :disabled="!validCount" @click="print">
+          <i class="fas fa-print"></i> {{ $t("admin.print") }}
+        </button>
+        <button
+          class="admin__button active"
+          :disabled="publishing || !validCount"
+          @click="publish"
+        >
+          {{ $t("admin.publish", { count: drafts.length }, drafts.length) }}
+        </button>
+      </div>
+
+      <div class="admin-flow__sheet">
         <div v-for="draft in drafts" :key="draft.uuid" class="admin-flow__tile">
           <div class="admin-flow__qr">
             <img :src="draft.src" :alt="draft.uuid" />
@@ -154,6 +123,8 @@ import { useQRSpotStore } from "@/store/store-qr-spot";
 import { usePopupStore } from "@/store/store-popup";
 
 const MAX_CODES = 100;
+// Loaded on demand to keep the QR library out of the main bundle.
+let qrSvgDataUrl;
 
 export default defineComponent({
   name: "Admin",
@@ -162,11 +133,10 @@ export default defineComponent({
       MAX_CODES,
       qrcodes: [],
       loaded: false,
-      // 0: list, 1: amount, 2: print, 3: publish
-      step: 0,
+      creating: false,
       count: 10,
       drafts: [],
-      reprinting: false,
+      printed: false,
       publishing: false
     };
   },
@@ -192,6 +162,9 @@ export default defineComponent({
       return Number.isInteger(count) && count >= 1 && count <= MAX_CODES;
     }
   },
+  watch: {
+    count: "syncDrafts"
+  },
   // The router view is kept alive, so refresh every time the page is shown.
   activated() {
     this.fetchQRCodes();
@@ -208,30 +181,25 @@ export default defineComponent({
       const active = qrspot.active ? "active" : "inactive";
       return qrspot.missing ? [active, "missing"] : [active];
     },
-    // The codes only exist in the browser until they are published.
-    createDrafts() {
-      if (!this.validCount) return;
-      const drafts = Array.from({ length: this.count }, () => ({
-        uuid: crypto.randomUUID()
-      }));
-      return this.showSheet(drafts);
+    async startNew() {
+      ({ qrSvgDataUrl } = await import("@/utils/qr-svg"));
+      this.creating = true;
+      this.syncDrafts();
     },
-    reprint(qrcodes) {
-      this.reprinting = true;
-      return this.showSheet(qrcodes);
+    // New codes only exist in the browser until they are published. Changing
+    // the amount keeps the codes already shown.
+    syncDrafts() {
+      if (!this.creating || !this.validCount) return;
+      const drafts = this.drafts.slice(0, this.count);
+      while (drafts.length < this.count) {
+        const uuid = crypto.randomUUID();
+        drafts.push({ uuid, src: qrSvgDataUrl(uuid) });
+      }
+      this.drafts = drafts;
     },
-    async showSheet(qrcodes) {
-      // Keeps the QR library out of the main bundle.
-      const { qrSvgDataUrl } = await import("@/utils/qr-svg");
-      this.drafts = qrcodes.map(({ uuid }) => ({
-        uuid,
-        src: qrSvgDataUrl(uuid)
-      }));
-      this.step = 2;
-    },
-    printDrafts() {
+    print() {
       window.print();
-      if (!this.reprinting) this.step = 3;
+      this.printed = true;
     },
     async publish() {
       this.publishing = true;
@@ -245,7 +213,7 @@ export default defineComponent({
       this.fetchQRCodes();
     },
     cancel() {
-      if (this.step < 3) return this.reset();
+      if (!this.printed) return this.reset();
       const popup = usePopupStore();
       popup.setPopup({
         title: this.$t("admin.discard-title"),
@@ -263,8 +231,8 @@ export default defineComponent({
       });
     },
     reset() {
-      this.step = 0;
-      this.reprinting = false;
+      this.creating = false;
+      this.printed = false;
       this.drafts = [];
     },
     async showOnMap(qrspot) {
@@ -359,10 +327,6 @@ export default defineComponent({
     padding: 0.5rem;
   }
 
-  tbody th {
-    padding-top: 1.5rem;
-  }
-
   code {
     font-size: 1rem;
   }
@@ -389,15 +353,10 @@ export default defineComponent({
   background: $warning;
 }
 
-.admin__actions {
-  text-align: right;
-  white-space: nowrap;
-}
-
 .admin__icon-button {
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 1.25rem;
+  width: 2.25rem;
+  height: 1.75rem;
+  font-size: 1.1rem;
   color: $light-brand-color;
   cursor: pointer;
   background: none;
@@ -408,22 +367,10 @@ export default defineComponent({
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 0.25rem 1rem;
+  padding: 0.5rem 1rem;
+  margin: 0;
   background: $secondary-color;
   box-shadow: $shadow-color;
-}
-
-.admin-flow__steps {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  padding: 0;
-  color: $grey-400;
-
-  .active {
-    font-weight: bold;
-    color: $text-color;
-  }
 }
 
 .admin-flow__sheet {
