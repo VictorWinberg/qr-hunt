@@ -2,7 +2,7 @@ import Vue, { VNode } from "vue";
 
 import App from "./App.vue";
 import router from "./router";
-import store from "./store/store";
+import pinia from "./store/store";
 import i18n from "./plugins/i18n";
 import { applyCssTheme } from "./theme/tokens";
 import "./plugins/achievements";
@@ -19,7 +19,7 @@ Vue.config.productionTip = false;
 
 new Vue({
   router,
-  store,
+  pinia,
   i18n,
   render: (h): VNode => h(App)
 }).$mount("#app");

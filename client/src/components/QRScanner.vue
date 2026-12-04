@@ -16,7 +16,10 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapMutations, mapActions } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useScanStore } from "@/store/store-scan";
+import { usePopupStore } from "@/store/store-popup";
+import { useQRSpotStore } from "@/store/store-qr-spot";
 import QRScanner from "qr-scanner";
 
 import { QR_SPOT_PANEL } from "@/constants";
@@ -34,14 +37,14 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapState("scan", ["scanning"])
+    ...mapState(useScanStore, ["scanning"])
   },
   created() {
     const { query } = this.$route;
     if (this.$route.path !== "/") this.$router.push({ path: "/", query });
 
-    this.$store.commit("popup/setPopup", false);
-    this.$store.commit("qrSpot/setModalState", QR_SPOT_PANEL.HIDE);
+    usePopupStore().setPopup(false);
+    useQRSpotStore().setModalState(QR_SPOT_PANEL.HIDE);
 
     // DEV ONLY
     if (query.qrcode) {
@@ -61,8 +64,8 @@ export default Vue.extend({
     clearTimeout(this.timeout);
   },
   methods: {
-    ...mapMutations("scan", ["stopScan"]),
-    ...mapActions("scan", ["handleQR"]),
+    ...mapActions(useScanStore, ["stopScan"]),
+    ...mapActions(useScanStore, ["handleQR"]),
     async initScanner() {
       await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
       const devices = await navigator.mediaDevices.enumerateDevices();

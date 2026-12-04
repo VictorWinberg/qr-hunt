@@ -178,7 +178,11 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapGetters, mapMutations, mapActions } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useUserStore } from "@/store/store-user";
+import { usePopupStore } from "@/store/store-popup";
+import { useQRSpotStore } from "@/store/store-qr-spot";
+import { useRouteStore } from "@/store/store-route";
 import { EVENT_TYPE, QR_SPOT_MODE, QR_SPOT_PANEL } from "@/constants";
 import { api } from "@/utils/api";
 import Flame from "@/components/Flame.vue";
@@ -223,20 +227,20 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapState("qrSpot", ["map", "qrSpot", "mode", "panel", "markers"]),
-    ...mapState("user", ["user"]),
-    ...mapState("route", {
+    ...mapState(useQRSpotStore, ["map", "qrSpot", "mode", "panel", "markers"]),
+    ...mapState(useUserStore, ["user"]),
+    ...mapState(useRouteStore, {
       routeOpen: "open",
       routePlan: "plan"
     }),
-    ...mapGetters("route", {
+    ...mapState(useRouteStore, {
       routePath: "routePath",
       routeStartMarker: "effectiveStart",
       routeEndMarker: "effectiveEnd",
       routeEndpointsSame: "routeEndpointsSame",
       routeEndpointsDraggable: "routeEndpointsDraggable"
     }),
-    ...mapState({ userCoords: state => state.user.coords }),
+    ...mapState(useUserStore, { userCoords: "coords" }),
     showStreak() {
       return this.user.streak > 2;
     },
@@ -326,10 +330,10 @@ export default Vue.extend({
     this.createMapElements();
   },
   methods: {
-    ...mapMutations("qrSpot", ["setMap", "setMarkers"]),
-    ...mapMutations("user", ["setCoords"]),
-    ...mapActions("qrSpot", ["select", "deselect"]),
-    ...mapActions("route", {
+    ...mapActions(useQRSpotStore, ["setMap", "setMarkers"]),
+    ...mapActions(useUserStore, ["setCoords"]),
+    ...mapActions(useQRSpotStore, ["select", "deselect"]),
+    ...mapActions(useRouteStore, {
       toggleRouteOpen: "toggleOpen",
       closeRoutePlanner: "close",
       seedRouteEndpoints: "seedEndpoints",
@@ -496,7 +500,7 @@ export default Vue.extend({
       if (zoom && this.map.zoom < 15) this.map.setZoom(15);
     },
     explainStreak() {
-      this.$store.commit("popup/setPopup", {
+      usePopupStore().setPopup({
         title: "Your streak",
         subtitle:
           "This number shows how many days in a row you have collected a QR shard. 🔥",
@@ -505,7 +509,7 @@ export default Vue.extend({
             name: "OK, got it!",
             type: "success",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
             }
           }
         ]

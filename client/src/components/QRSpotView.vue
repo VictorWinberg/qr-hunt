@@ -57,7 +57,8 @@
 
 <script>
 import Vue from "vue";
-import { mapState } from "vuex";
+import { mapState } from "pinia";
+import { useQRSpotStore } from "@/store/store-qr-spot";
 import dayjs from "@/plugins/dayjs";
 import EventBus from "@/plugins/event-bus";
 import { api } from "@/utils/api";
@@ -77,7 +78,7 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapState("qrSpot", ["qrSpot"])
+    ...mapState(useQRSpotStore, ["qrSpot"])
   },
   watch: {
     "qrSpot.note": {

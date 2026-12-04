@@ -16,7 +16,9 @@
 
 <script>
 import Vue from "vue";
-import { mapMutations } from "vuex";
+import { mapActions } from "pinia";
+import { useScanStore } from "@/store/store-scan";
+import { usePopupStore } from "@/store/store-popup";
 
 export default Vue.extend({
   name: "Footer",
@@ -37,7 +39,7 @@ export default Vue.extend({
     }, 60 * 1000);
   },
   methods: {
-    ...mapMutations("scan", ["toggleScan"]),
+    ...mapActions(useScanStore, ["toggleScan"]),
     qrscan() {
       this.toggleScan();
     },
@@ -47,7 +49,7 @@ export default Vue.extend({
         "//api.github.com/repos/VictorWinberg/qr-hunt/releases/latest";
       const res = await fetch(url);
       const json = await res.json();
-      this.$store.commit("popup/setPopup", {
+      usePopupStore().setPopup({
         title: "Release " + json.name,
         subtitle: json.body
           .replace(/##([^\r\n]+)/g, "<h3>$1</h3>")
@@ -60,14 +62,14 @@ export default Vue.extend({
             name: "Close",
             type: "disabled",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
             }
           },
           {
             name: "Read More",
             type: "success",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
               location.href = "//github.com/VictorWinberg/qr-hunt/releases";
             }
           }

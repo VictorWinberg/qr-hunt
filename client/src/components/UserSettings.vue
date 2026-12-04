@@ -35,7 +35,9 @@
 </template>
 
 <script>
-import { mapState, mapMutations } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useUserStore } from "@/store/store-user";
+import { usePopupStore } from "@/store/store-popup";
 import { api } from "@/utils/api";
 import i18n from "@/plugins/i18n";
 import { languages } from "../locales";
@@ -47,10 +49,10 @@ export default {
     };
   },
   computed: {
-    ...mapState("user", ["user"])
+    ...mapState(useUserStore, ["user"])
   },
   methods: {
-    ...mapMutations("user", ["setAuth"]),
+    ...mapActions(useUserStore, ["setAuth"]),
     async setLocale(event) {
       const locale = event.target.value || null;
       if (locale) {
@@ -61,7 +63,7 @@ export default {
       await api.put("/api/user", { body: JSON.stringify({ locale }) });
     },
     async deleteMe() {
-      this.$store.commit("popup/setPopup", {
+      usePopupStore().setPopup({
         title: "Delete account",
         subtitle: "Are you sure you want to delete your account?",
         options: [
@@ -69,14 +71,14 @@ export default {
             name: "Cancel",
             type: "disabled",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
             }
           },
           {
             name: "Delete",
             type: "danger",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
 
               const user = await api.delete("/api/user");
               if (user.err) return;

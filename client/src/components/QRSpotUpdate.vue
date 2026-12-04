@@ -89,21 +89,24 @@
 
 <script>
 import Vue from "vue";
-import { mapState, mapMutations, mapActions } from "vuex";
+import { mapState, mapActions } from "pinia";
+import { useScanStore } from "@/store/store-scan";
+import { usePopupStore } from "@/store/store-popup";
+import { useQRSpotStore } from "@/store/store-qr-spot";
 import { QR_SPOT_MODE, QR_SPOT_PANEL, EVENT_TYPE } from "@/constants";
 import { api } from "@/utils/api";
 import EventBus from "@/plugins/event-bus";
 
 export default Vue.extend({
   data() {
-    const { title, note, hint, missing } = this.$store.state.qrSpot.qrSpot;
+    const { title, note, hint, missing } = useQRSpotStore().qrSpot;
     return {
       inputQrSpot: { title, note, hint, missing },
       QR_SPOT_MODE
     };
   },
   computed: {
-    ...mapState("qrSpot", ["qrSpot", "mode"]),
+    ...mapState(useQRSpotStore, ["qrSpot", "mode"]),
     valid() {
       const { title } = this.inputQrSpot;
       const { lat, lng } = this.qrSpot;
@@ -111,11 +114,11 @@ export default Vue.extend({
     }
   },
   methods: {
-    ...mapMutations("scan", ["toggleScan"]),
-    ...mapMutations("qrSpot", ["setMode", "setModalState"]),
-    ...mapActions("qrSpot", ["create", "edit", "updateQrSpotLocation"]),
+    ...mapActions(useScanStore, ["toggleScan"]),
+    ...mapActions(useQRSpotStore, ["setMode", "setModalState"]),
+    ...mapActions(useQRSpotStore, ["create", "edit", "updateQrSpotLocation"]),
     view() {
-      this.$store.commit("popup/setPopup", {
+      usePopupStore().setPopup({
         title: "Are you sure?",
         subtitle: "All unsaved changes will be lost.",
         options: [
@@ -123,14 +126,14 @@ export default Vue.extend({
             name: "Cancel",
             type: "disabled",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
             }
           },
           {
             name: "Yes",
             type: "success",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
 
               this.setMode(QR_SPOT_MODE.VIEW);
             }
@@ -146,7 +149,7 @@ export default Vue.extend({
       }
     },
     deleteSpot() {
-      this.$store.commit("popup/setPopup", {
+      usePopupStore().setPopup({
         title: "Delete QR Spot",
         subtitle: "Are you sure you want to delete your QR Spot?",
         options: [
@@ -154,14 +157,14 @@ export default Vue.extend({
             name: "Cancel",
             type: "disabled",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
             }
           },
           {
             name: "Delete",
             type: "danger",
             action: async () => {
-              this.$store.commit("popup/setPopup", false);
+              usePopupStore().setPopup(false);
 
               const qrspot = await api.delete("/api/qrspots/" + this.qrSpot.id);
               if (qrspot.err) return;

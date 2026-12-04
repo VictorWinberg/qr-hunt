@@ -1,11 +1,13 @@
-export default {
-  namespaced: true,
+import { defineStore } from "pinia";
+
+export const usePopupStore = defineStore("popup", {
   state: () => ({
-    popup: false
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    popup: false as any
   }),
-  mutations: {
-    setPopup(state, value) {
-      state.popup = value;
+  actions: {
+    setPopup(value) {
+      this.popup = value;
     }
   }
-};
+});
