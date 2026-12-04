@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@sentry/vue": "11.23.0",
-    "dayjs": "1.11.20",
+    "dayjs": "1.11.23",
     "intro.js": "4.3.0",
     "pinia": "3.0.4",
     "qr-scanner": "1.4.2",
