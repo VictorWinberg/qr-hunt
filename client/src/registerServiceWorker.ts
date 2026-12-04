@@ -4,7 +4,6 @@ import Snackbar from "@/plugins/snackbar";
 
 const whitelist = ["qr.codies.se"];
 
-// Set once a new version is waiting; calling it activates it and reloads.
 export const update = shallowRef<(() => Promise<void>) | null>(null);
 
 if (import.meta.env.PROD && whitelist.includes(location.hostname)) {
