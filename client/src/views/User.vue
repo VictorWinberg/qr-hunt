@@ -116,7 +116,6 @@ export default defineComponent({
       return this.$route.name === "User";
     },
     subtitle() {
-      if (this.isMe) return this.user.email;
       if (!this.user.createdAt) return "";
       const date = new Intl.DateTimeFormat(this.$i18n.locale, {
         month: "long",
