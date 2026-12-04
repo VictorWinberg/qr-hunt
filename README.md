@@ -25,6 +25,10 @@ See [server/README.md](server/README.md).
 
 See [client/README.md](client/README.md).
 
+## Pre-commit hooks
+
+Run `npm install` in the root dir once to set up the git hooks (husky). On commit, lint-staged then lints the staged client and server files.
+
 ## Swagger UI | API Documentation
 
 Visit `/api/docs`

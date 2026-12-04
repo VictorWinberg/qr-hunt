@@ -20,10 +20,10 @@ export const newAchievements = async () => {
       count > 3
         ? `${count}th`
         : count === 3
-        ? "3rd"
-        : count === 2
-        ? "2nd"
-        : "1st";
+          ? "3rd"
+          : count === 2
+            ? "2nd"
+            : "1st";
     Snackbar.show({
       text: `
         <div class="achievement-top"><p>Great work!</p></div>

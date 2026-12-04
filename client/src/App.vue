@@ -46,7 +46,7 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   justify-content: center;
-  font-family: "Avenir", Helvetica, Arial, sans-serif;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
   color: $text-color;
   text-align: center;
   background-color: $primary-color;
@@ -56,8 +56,9 @@ export default defineComponent({
 }
 
 @font-face {
-  font-family: "Syne";
-  src: local("Syne"),
-    url(./assets/fonts/Syne/Syne-Regular.ttf) format("truetype");
+  font-family: Syne;
+  src:
+    local("Syne"),
+    url("./assets/fonts/Syne/Syne-Regular.ttf") format("truetype");
 }
 </style>

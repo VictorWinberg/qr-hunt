@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 import { App } from "vue";
 import * as Sentry from "@sentry/vue";
 

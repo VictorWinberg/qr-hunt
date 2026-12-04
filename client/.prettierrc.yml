@@ -1,0 +1,3 @@
+# Matches the Prettier 1 defaults the code was formatted with.
+trailingComma: none
+arrowParens: avoid

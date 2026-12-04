@@ -143,7 +143,7 @@ export default defineComponent({
   max-width: 100%;
   margin-top: 1em;
   line-height: 1.5;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
   white-space: pre-line;
 }
 
@@ -170,8 +170,8 @@ export default defineComponent({
   height: 3em;
   margin-top: 1em;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-  transition: transform 1s;
   transform-style: preserve-3d;
+  transition: transform 1s;
 }
 
 .hint-card.show-hint {
@@ -228,7 +228,7 @@ export default defineComponent({
 }
 
 .comment__text {
-  word-wrap: break-word;
+  overflow-wrap: break-word;
   white-space: pre-line;
 }
 

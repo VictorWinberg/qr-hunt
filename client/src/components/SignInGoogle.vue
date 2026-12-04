@@ -1,20 +1,20 @@
 <template>
   <div
-    style="width: 240px; height: 50px;"
+    style="width: 240px; height: 50px"
     class="abcRioButton abcRioButtonBlue"
     @click="handleClick"
   >
     <div class="abcRioButtonContentWrapper">
-      <div class="abcRioButtonIcon" style="padding: 15px;">
+      <div class="abcRioButtonIcon" style="padding: 15px">
         <div
-          style="width: 18px; height: 18px;"
+          style="width: 18px; height: 18px"
           class="abcRioButtonSvgImageWithFallback abcRioButtonIconImage abcRioButtonIconImage18"
         >
           <img alt="Google Logo" src="@/assets/google.svg" />
         </div>
       </div>
       <span
-        style="font-size: 16px; line-height: 48px;"
+        style="font-size: 16px; line-height: 48px"
         class="abcRioButtonContents"
       >
         <span>{{ $t("google.sign-in") }}</span>
@@ -40,19 +40,22 @@ export default {
   width: auto;
   margin: auto;
   overflow: hidden;
+  vertical-align: middle;
   color: #262626;
   text-align: center;
   white-space: nowrap;
-  vertical-align: middle;
+  -webkit-appearance: none;
   cursor: pointer;
   -webkit-user-select: none;
+  outline: none;
   background-color: #fff;
   background-image: none;
   border-radius: 1px;
-  outline: none;
   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
-  transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
-  -webkit-appearance: none;
+  transition:
+    background-color 0.218s,
+    border-color 0.218s,
+    box-shadow 0.218s;
 }
 
 .abcRioButton:hover {
@@ -102,8 +105,8 @@ export default {
   font-family: Roboto, arial, sans-serif;
   font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.21px;
   vertical-align: top;
+  letter-spacing: 0.21px;
 }
 
 .abcRioButtonContentWrapper {

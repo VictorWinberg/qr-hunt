@@ -394,11 +394,8 @@ export default defineComponent({
     },
     createMapElements() {
       /** Create button for centering position at user */
-      const {
-        TOP_LEFT,
-        RIGHT_BOTTOM,
-        LEFT_BOTTOM
-      } = google.maps.ControlPosition;
+      const { TOP_LEFT, RIGHT_BOTTOM, LEFT_BOTTOM } =
+        google.maps.ControlPosition;
       const myStreak = document.getElementById("streak-button");
       const positionControl = document.getElementById("position-button");
       const routeControl = document.getElementById("route-button");
@@ -442,22 +439,20 @@ export default defineComponent({
           this.setCoords(coords);
           this.centerMapToUser({ zoom: false });
         },
-        // eslint-disable-next-line no-console
+
         console.error,
         watchOptions
       );
       navigator.geolocation.watchPosition(
         ({ coords }) => this.setCoords(coords),
-        // eslint-disable-next-line no-console
+
         console.error,
         watchOptions
       );
     },
     isStaleLastVisit(lastVisitedAt) {
       if (!lastVisitedAt) return false;
-      return now()
-        .subtract(6, "month")
-        .isAfter(parse(lastVisitedAt));
+      return now().subtract(6, "month").isAfter(parse(lastVisitedAt));
     },
     routeStopCollectedToday(stop) {
       return isRouteStopCollectedToday(stop, this.markers);
@@ -552,9 +547,7 @@ export default defineComponent({
     },
     recent(markers) {
       return markers.filter(m =>
-        now()
-          .subtract(1, "day")
-          .isBefore(m.lastVisitedAt)
+        now().subtract(1, "day").isBefore(m.lastVisitedAt)
       );
     }
   }
@@ -576,7 +569,7 @@ export default defineComponent({
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin: 10px 10px 0 10px;
+  margin: 10px 10px 0;
   cursor: pointer;
   background-color: $white;
   border-radius: 2px;
@@ -614,7 +607,7 @@ export default defineComponent({
 
 .control-button__streak__count {
   position: absolute;
-  font-family: "Syne", sans-serif;
+  font-family: Syne, sans-serif;
   font-size: 300%;
   line-height: 1;
   color: $primary-color;

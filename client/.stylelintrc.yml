@@ -1,0 +1,18 @@
+extends:
+  - stylelint-config-standard-scss
+  - stylelint-config-recommended-vue/scss
+  - stylelint-config-recess-order
+ignoreFiles:
+  - dist/**
+rules:
+  # Class and keyframe names keep their current BEM-style naming.
+  selector-class-pattern: null
+  keyframes-name-pattern: null
+  # Modern-notation rewrites are left out so the compiled CSS stays the same.
+  alpha-value-notation: null
+  color-function-alias-notation: null
+  color-function-notation: null
+  declaration-block-no-redundant-longhand-properties: null
+  media-feature-range-notation: null
+  property-no-vendor-prefix: null
+  selector-not-notation: null

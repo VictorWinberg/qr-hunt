@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 import { registerSW } from "virtual:pwa-register";
 import Snackbar from "@/plugins/snackbar";
 

@@ -16,8 +16,4 @@ applyCssTheme();
 
 const app = createApp(App);
 initSentry(app);
-app
-  .use(pinia)
-  .use(router)
-  .use(i18nPlugin)
-  .mount("#app");
+app.use(pinia).use(router).use(i18nPlugin).mount("#app");

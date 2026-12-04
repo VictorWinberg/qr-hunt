@@ -230,7 +230,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Roboto", arial, sans-serif;
+  font-family: Roboto, arial, sans-serif;
   font-size: 0.4em;
   font-style: italic;
   font-weight: bold;
@@ -295,8 +295,8 @@ export default defineComponent({
 }
 
 .tab-container {
-  transition-duration: 200ms;
   transform: translateX(0%);
+  transition-duration: 200ms;
 }
 
 .tab-content {
@@ -314,7 +314,7 @@ export default defineComponent({
 
 .tab-component {
   width: 100%;
-  padding: 1em 1em 3em 1em;
+  padding: 1em 1em 3em;
 }
 
 @media screen and (min-width: 500px) {

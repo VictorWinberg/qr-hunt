@@ -3,7 +3,7 @@ FROM --platform=$BUILDPLATFORM node:22.23.3-alpine AS build-client
 WORKDIR /app/client
 
 COPY client/package.json client/package-lock.json ./
-RUN npm ci --legacy-peer-deps
+RUN npm ci
 
 COPY client/ ./
 ARG VITE_APP_GOOGLE_API_KEY
