@@ -133,7 +133,7 @@ export default defineComponent({
       qrcodes: [],
       loaded: false,
       creating: false,
-      count: 10,
+      count: 48,
       drafts: [],
       printed: false,
       publishing: false
@@ -384,8 +384,8 @@ export default defineComponent({
 .admin-flow__tile {
   width: 2.6cm;
   padding: 0.2cm;
-  outline: 1px dashed $grey-400;
-  outline-offset: -0.5px;
+  outline: 0.5px dashed $grey-200;
+  outline-offset: -0.25px;
   background: $white;
   break-inside: avoid;
 }
