@@ -33,13 +33,17 @@
             <th></th>
           </tr>
         </thead>
-        <tbody>
-          <tr v-for="{ uuid, createdAt, qrspot } in visibleCodes" :key="uuid">
+        <tbody v-for="[date, codes] in batches" :key="date">
+          <tr>
+            <th class="admin__muted" colspan="3">
+              {{
+                $t("admin.batch", { date, count: codes.length }, codes.length)
+              }}
+            </th>
+          </tr>
+          <tr v-for="{ uuid, qrspot } in codes" :key="uuid">
             <td>
               <code :title="uuid">{{ uuid.slice(0, 8) }}</code>
-              <div class="admin__muted">
-                {{ new Date(createdAt).toLocaleDateString($i18n.locale) }}
-              </div>
             </td>
             <td>
               <div v-if="qrspot">{{ qrspot.title }}</div>
@@ -164,6 +168,16 @@ export default defineComponent({
       if (this.filter === "all") return this.qrcodes;
       const linked = this.filter === "linked";
       return this.qrcodes.filter(({ qrspot }) => Boolean(qrspot) === linked);
+    },
+    // Codes created on the same day, newest day first (the server's order).
+    batches() {
+      const batches = new Map();
+      this.visibleCodes.forEach(qrcode => {
+        const created = new Date(qrcode.createdAt);
+        const date = created.toLocaleDateString(this.$i18n.locale);
+        batches.set(date, [...(batches.get(date) || []), qrcode]);
+      });
+      return [...batches];
     },
     linked() {
       return this.qrcodes.filter(({ qrspot }) => qrspot).length;
@@ -327,13 +341,17 @@ export default defineComponent({
   text-align: left;
   border-collapse: collapse;
 
-  tbody tr:nth-child(odd) {
+  tbody tr:nth-child(even) {
     background-color: rgba(255, 255, 255, 0.1);
   }
 
   th,
   td {
     padding: 0.5rem;
+  }
+
+  tbody th {
+    padding-top: 1.5rem;
   }
 
   code {

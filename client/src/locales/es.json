@@ -9,6 +9,7 @@
     "filter-unused": "Sin usar",
     "filter-linked": "Vinculados",
     "empty": "No hay códigos QR aquí",
+    "batch": "{date} · {count} código | {date} · {count} códigos",
     "table-code": "Código",
     "table-spot": "Lugar",
     "state-unused": "Sin usar",
