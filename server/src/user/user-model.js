@@ -24,8 +24,6 @@
  *       properties:
  *         id:
  *           type: integer
- *         username:
- *           type: string
  *         name:
  *           type: string
  *         photo:

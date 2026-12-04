@@ -16,7 +16,6 @@ module.exports = ({ app, db, isLoggedIn }) => {
   // The only fields that may be returned about a user other than the caller.
   const PUBLIC_FIELDS = [
     "id",
-    "username",
     "name",
     "photo",
     "streak",

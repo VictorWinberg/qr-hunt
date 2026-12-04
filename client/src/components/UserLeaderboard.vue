@@ -43,7 +43,7 @@
             ></div>
           </td>
           <td>
-            {{ user.name || user.username }}
+            {{ user.name }}
             <span v-if="user.streak > 2">🔥</span>
           </td>
           <td align="right">{{ (user.dist / 1000).toFixed(1) }}</td>

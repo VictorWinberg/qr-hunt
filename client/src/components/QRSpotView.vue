@@ -46,7 +46,7 @@
     <div v-if="comments.length" class="comments">
       <div v-for="comment in comments" :key="comment.id" class="comment">
         <div class="comment__meta">
-          <span class="comment__user">{{ comment.username }}</span>
+          <span class="comment__user">{{ comment.name }}</span>
           {{ formatRelativeTime(comment.createdAt) }}
         </div>
         <div class="comment__text">{{ comment.comment }}</div>

@@ -47,7 +47,7 @@ module.exports = db => ({
 
   getCommentsByQRSpot: async qrspotId => {
     const sql = `
-        SELECT qrshards.id, qrshards.comment, qrshards.created_at, users.username
+        SELECT qrshards.id, qrshards.comment, qrshards.created_at, users.name
         FROM qrshards
         LEFT JOIN users ON qrshards.user_id = users.id
         WHERE qrshards.qrspot_id = $1
