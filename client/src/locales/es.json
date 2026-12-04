@@ -41,6 +41,83 @@
     "title": "Clasificación",
     "total": "De todos los tiempos"
   },
+  "rewind": {
+    "title": "Rewind {year}",
+    "banner": "Tu Rewind de {year} ya está aquí",
+    "open": "Ver",
+    "close": "Cerrar",
+    "tap-hint": "Toca para continuar",
+    "so-far": "hasta ahora",
+    "other-years": "Otros años:",
+    "go-hunting": "A cazar",
+    "intro-kicker": "QR Hunt Rewind",
+    "intro-text": "Un repaso a tu año de caza",
+    "shards-kicker": "Saliste de caza",
+    "shards-label": "fragmentos recogidos",
+    "rank": "Eso te deja en el puesto {rank} de {players} jugadores",
+    "rank-label": "puesto este año",
+    "spots-kicker": "Te moviste",
+    "spots-label": "lugares distintos",
+    "favourite-spot": "Tu favorito fue {title}, recogido {count} veces",
+    "months-kicker": "Tu año, mes a mes",
+    "busiest-month": "{month} fue tu mes más activo",
+    "rhythm-kicker": "Tu ritmo",
+    "day-part": {
+      "morning": "Cazador de mañana",
+      "day": "Cazador de día",
+      "evening": "Cazador de tarde",
+      "night": "Cazador de noche"
+    },
+    "favourite-weekday": "Día favorito: {weekday}",
+    "favourite-hour": "Hora favorita: {hour}",
+    "streak-kicker": "Mantuviste el ritmo",
+    "streak-label": "días seguidos",
+    "busiest-day": "Día más activo: {date}, con {count} fragmentos",
+    "distance-kicker": "Recorriste terreno",
+    "distance-label": "km entre lugares",
+    "distance-text": "Medido en línea recta de un lugar al siguiente",
+    "creator-kicker": "Aportaste lo tuyo",
+    "creator-label": "recogidas de otros en tus lugares",
+    "spots-created": "Lugares nuevos que creaste este año: {count}",
+    "type-kicker": "Tu tipo de jugador",
+    "types": {
+      "architect": {
+        "name": "El Arquitecto",
+        "text": "Otros cazan en tus lugares más de lo que cazas tú"
+      },
+      "night-owl": {
+        "name": "El Búho",
+        "text": "Los mejores fragmentos salen de noche"
+      },
+      "early-bird": {
+        "name": "El Madrugador",
+        "text": "Recoges antes de que casi nadie se despierte"
+      },
+      "streaker": {
+        "name": "La Racha",
+        "text": "Día tras día, ahí estuviste"
+      },
+      "explorer": {
+        "name": "El Explorador",
+        "text": "Siempre de camino a un lugar que no has visto"
+      },
+      "regular": {
+        "name": "El Habitual",
+        "text": "Te sabes tu lugar favorito de memoria"
+      },
+      "weekend-warrior": {
+        "name": "El Guerrero de Fin de Semana",
+        "text": "Entre semana se descansa, el fin de semana se caza"
+      },
+      "hunter": {
+        "name": "El Cazador",
+        "text": "Un poco de todo, todo el año"
+      }
+    },
+    "first-shard": "Todo empezó el {date}",
+    "low-text": "Un {year} tranquilo. Los lugares siguen ahí fuera.",
+    "zero-text": "Aún no hay fragmentos en {year}. Los lugares esperan."
+  },
   "route-planner": {
     "title": "Planificador de ruta",
     "mode-count": "Lugares",

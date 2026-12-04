@@ -22,6 +22,11 @@ const defaultRoutes: RouteRecordRaw[] = [
     props: true
   },
   {
+    path: "/rewind/:year(\\d{4})?",
+    name: "Rewind",
+    component: () => import("@/views/Rewind.vue")
+  },
+  {
     path: "/:pathMatch(.*)*",
     component: NotFound
   }

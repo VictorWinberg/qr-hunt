@@ -41,6 +41,83 @@
     "title": "Poängställning",
     "total": "All time"
   },
+  "rewind": {
+    "title": "Rewind {year}",
+    "banner": "Din Rewind för {year} är här",
+    "open": "Visa",
+    "close": "Stäng",
+    "tap-hint": "Tryck för att fortsätta",
+    "so-far": "hittills",
+    "other-years": "Andra år:",
+    "go-hunting": "Ut och jaga",
+    "intro-kicker": "QR Hunt Rewind",
+    "intro-text": "En tillbakablick på ditt år som jägare",
+    "shards-kicker": "Du gav dig ut på jakt",
+    "shards-label": "insamlade skärvor",
+    "rank": "Det ger dig plats {rank} av {players} spelare",
+    "rank-label": "placering i år",
+    "spots-kicker": "Du tog dig runt",
+    "spots-label": "olika platser",
+    "favourite-spot": "Din favorit var {title}, insamlad {count} gånger",
+    "months-kicker": "Ditt år, månad för månad",
+    "busiest-month": "{month} var din flitigaste månad",
+    "rhythm-kicker": "Din rytm",
+    "day-part": {
+      "morning": "Morgonjägare",
+      "day": "Dagjägare",
+      "evening": "Kvällsjägare",
+      "night": "Nattjägare"
+    },
+    "favourite-weekday": "Favoritdag: {weekday}",
+    "favourite-hour": "Favorittimme: {hour}",
+    "streak-kicker": "Du höll i gång",
+    "streak-label": "dagar i rad",
+    "busiest-day": "Flitigaste dagen: {date}, med {count} skärvor",
+    "distance-kicker": "Du rörde på dig",
+    "distance-label": "km mellan platser",
+    "distance-text": "Mätt fågelvägen från en plats till nästa",
+    "creator-kicker": "Du gav tillbaka",
+    "creator-label": "insamlingar av andra på dina platser",
+    "spots-created": "Nya platser du skapade i år: {count}",
+    "type-kicker": "Din spelartyp",
+    "types": {
+      "architect": {
+        "name": "Arkitekten",
+        "text": "Andra jagar mer på dina platser än du jagar själv"
+      },
+      "night-owl": {
+        "name": "Nattugglan",
+        "text": "De bästa skärvorna kommer fram efter mörkrets inbrott"
+      },
+      "early-bird": {
+        "name": "Morgonfågeln",
+        "text": "Du samlar innan de flesta har vaknat"
+      },
+      "streaker": {
+        "name": "Sviten",
+        "text": "Dag efter dag dök du upp"
+      },
+      "explorer": {
+        "name": "Upptäckaren",
+        "text": "Alltid på väg mot en plats du inte har sett"
+      },
+      "regular": {
+        "name": "Stamgästen",
+        "text": "Du kan din favoritplats utantill"
+      },
+      "weekend-warrior": {
+        "name": "Helgkrigaren",
+        "text": "Vardagar är för vila, helger är för jakt"
+      },
+      "hunter": {
+        "name": "Jägaren",
+        "text": "Lite av varje, året runt"
+      }
+    },
+    "first-shard": "Allt började den {date}",
+    "low-text": "Ett lugnt {year}. Platserna finns kvar där ute.",
+    "zero-text": "Inga skärvor under {year} än. Platserna väntar."
+  },
   "route-planner": {
     "title": "Ruttplanerare",
     "mode-count": "Platser",
