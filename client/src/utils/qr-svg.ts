@@ -1,6 +1,5 @@
 import qrcode from "qrcode-generator";
 
-const MARGIN = 2;
 // Matches the brown finder patterns of the printed codes already in use.
 const FINDER_COLOR = "#6b4423";
 
@@ -23,10 +22,9 @@ export function qrSvgDataUrl(uuid: string): string {
     }
   }
 
-  const box = `${-MARGIN} ${-MARGIN} ${size + MARGIN * 2} ${size + MARGIN * 2}`;
+  // No quiet zone: the white tile around the printed code provides it.
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" shape-rendering="crispEdges">` +
-    `<path fill="#fff" d="M${-MARGIN} ${-MARGIN}h${size + MARGIN * 2}v${size + MARGIN * 2}H${-MARGIN}z"/>` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">` +
     `<path d="${paths.dark}"/><path fill="${FINDER_COLOR}" d="${paths.finder}"/></svg>`;
   return "data:image/svg+xml," + encodeURIComponent(svg);
 }

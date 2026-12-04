@@ -109,7 +109,6 @@
             <img :src="draft.src" :alt="draft.uuid" />
             <img class="admin-flow__logo" src="@/assets/logo.png" alt="" />
           </div>
-          <code>{{ draft.uuid.slice(0, 8) }}</code>
         </div>
       </div>
     </div>
@@ -373,18 +372,21 @@ export default defineComponent({
   box-shadow: $shadow-color;
 }
 
+// Printed size: a 2.6 cm code centred in a 3 cm white tile, shown at the same
+// size on screen. The dashed outline is a cut line and takes no space.
 .admin-flow__sheet {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 800px;
-  margin: 1rem auto 3rem;
-  color: $black;
-  background: $white;
+  grid-template-columns: repeat(auto-fill, 3cm);
+  justify-content: center;
+  margin: 1rem 0 3rem;
 }
 
 .admin-flow__tile {
-  padding: 6%;
-  border: 1px dashed $grey-400;
+  width: 2.6cm;
+  padding: 0.2cm;
+  outline: 1px dashed $grey-400;
+  outline-offset: -0.5px;
+  background: $white;
   break-inside: avoid;
 }
 
@@ -436,7 +438,7 @@ export default defineComponent({
     }
 
     .admin-flow__sheet {
-      max-width: none;
+      justify-content: start;
       margin: 0;
     }
   }
