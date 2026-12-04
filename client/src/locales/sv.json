@@ -5,9 +5,6 @@
   "admin": {
     "title": "QR-koder",
     "summary": "{total} koder · {unused} oanvända · {linked} kopplade",
-    "filter-all": "Alla",
-    "filter-unused": "Oanvända",
-    "filter-linked": "Kopplade",
     "empty": "Inga QR-koder här",
     "batch": "{date} · {count} kod | {date} · {count} koder",
     "table-code": "Kod",

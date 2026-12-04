@@ -10,19 +10,7 @@
         <i class="fas fa-plus"></i> {{ $t("admin.new") }}
       </button>
 
-      <div class="admin__row">
-        <button
-          v-for="option in ['all', 'unused', 'linked']"
-          :key="option"
-          class="admin__button admin__button--small"
-          :class="{ active: filter === option }"
-          @click="filter = option"
-        >
-          {{ $t(`admin.filter-${option}`) }}
-        </button>
-      </div>
-
-      <p v-if="loaded && !visibleCodes.length" class="admin__muted">
+      <p v-if="loaded && !qrcodes.length" class="admin__muted">
         {{ $t("admin.empty") }}
       </p>
       <table v-else-if="loaded" class="admin__table">
@@ -172,7 +160,6 @@ export default defineComponent({
   data() {
     return {
       MAX_CODES,
-      filter: "all",
       qrcodes: [],
       loaded: false,
       // 0: list, 1: amount, 2: print, 3: publish
@@ -184,15 +171,10 @@ export default defineComponent({
     };
   },
   computed: {
-    visibleCodes() {
-      if (this.filter === "all") return this.qrcodes;
-      const linked = this.filter === "linked";
-      return this.qrcodes.filter(({ qrspot }) => Boolean(qrspot) === linked);
-    },
     // Codes created on the same day, newest day first (the server's order).
     batches() {
       const batches = new Map();
-      this.visibleCodes.forEach(qrcode => {
+      this.qrcodes.forEach(qrcode => {
         const created = new Date(qrcode.createdAt);
         const date = created.toLocaleDateString(this.$i18n.locale);
         batches.set(date, [...(batches.get(date) || []), qrcode]);
@@ -260,7 +242,6 @@ export default defineComponent({
       if (err) return;
 
       this.reset();
-      this.filter = "unused";
       this.fetchQRCodes();
     },
     cancel() {
@@ -363,12 +344,9 @@ export default defineComponent({
   }
 }
 
-.admin__button--small {
-  padding: 0.4rem 1rem;
-}
-
 .admin__table {
   width: 100%;
+  margin-top: 1rem;
   text-align: left;
   border-collapse: collapse;
 

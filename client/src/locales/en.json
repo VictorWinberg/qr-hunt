@@ -5,9 +5,6 @@
   "admin": {
     "title": "QR codes",
     "summary": "{total} codes · {unused} unused · {linked} linked",
-    "filter-all": "All",
-    "filter-unused": "Unused",
-    "filter-linked": "Linked",
     "empty": "No QR codes here",
     "batch": "{date} · {count} code | {date} · {count} codes",
     "table-code": "Code",

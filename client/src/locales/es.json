@@ -5,9 +5,6 @@
   "admin": {
     "title": "Códigos QR",
     "summary": "{total} códigos · {unused} sin usar · {linked} vinculados",
-    "filter-all": "Todos",
-    "filter-unused": "Sin usar",
-    "filter-linked": "Vinculados",
     "empty": "No hay códigos QR aquí",
     "batch": "{date} · {count} código | {date} · {count} códigos",
     "table-code": "Código",
