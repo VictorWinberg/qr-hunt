@@ -34,6 +34,7 @@
       "Victoria por ausencia",
       "Nadie aquí"
     ],
+    "streak": "Racha de {count} días",
     "table-distance": "Km",
     "table-rank": "Rango",
     "table-score": "Puntaje",
