@@ -2,6 +2,7 @@
   <div class="home">
     <div class="map-wrapper">
       <GoogleMaps />
+      <RewindBanner />
       <RoutePlanner />
       <QRSpot />
     </div>
@@ -13,10 +14,11 @@ import { defineComponent } from "vue";
 import GoogleMaps from "../components/GoogleMaps.vue";
 import RoutePlanner from "../components/RoutePlanner.vue";
 import QRSpot from "../components/QRSpot.vue";
+import RewindBanner from "../components/RewindBanner.vue";
 
 export default defineComponent({
   name: "Home",
-  components: { GoogleMaps, RoutePlanner, QRSpot }
+  components: { GoogleMaps, RoutePlanner, QRSpot, RewindBanner }
 });
 </script>
 
