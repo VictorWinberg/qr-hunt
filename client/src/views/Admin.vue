@@ -104,10 +104,16 @@
       </div>
 
       <div class="admin-flow__sheet">
-        <div v-for="draft in drafts" :key="draft.uuid" class="admin-flow__tile">
-          <div class="admin-flow__qr">
-            <img :src="draft.src" :alt="draft.uuid" />
-            <img class="admin-flow__logo" src="@/assets/logo.png" alt="" />
+        <div
+          v-for="(page, index) in pages"
+          :key="index"
+          class="admin-flow__page"
+        >
+          <div v-for="draft in page" :key="draft.uuid" class="admin-flow__tile">
+            <div class="admin-flow__qr">
+              <img :src="draft.src" :alt="draft.uuid" />
+              <img class="admin-flow__logo" src="@/assets/logo.png" alt="" />
+            </div>
           </div>
         </div>
       </div>
@@ -122,6 +128,7 @@ import { useQRSpotStore } from "@/store/store-qr-spot";
 import { usePopupStore } from "@/store/store-popup";
 
 const MAX_CODES = 100;
+const CODES_PER_PAGE = 48;
 // Loaded on demand to keep the QR library out of the main bundle.
 let qrSvgDataUrl;
 
@@ -159,6 +166,13 @@ export default defineComponent({
     validCount() {
       const { count } = this;
       return Number.isInteger(count) && count >= 1 && count <= MAX_CODES;
+    },
+    pages() {
+      const pages = [];
+      for (let i = 0; i < this.drafts.length; i += CODES_PER_PAGE) {
+        pages.push(this.drafts.slice(i, i + CODES_PER_PAGE));
+      }
+      return pages;
     }
   },
   watch: {
@@ -372,13 +386,24 @@ export default defineComponent({
   box-shadow: $shadow-color;
 }
 
-// Printed size: a 2.6 cm code centred in a 3 cm white tile, shown at the same
-// size on screen. The dashed outline is a cut line and takes no space.
+// Printed size: a 2.6 cm code centred in a 3 cm white tile, 6 x 8 tiles centred
+// on an A4 page, shown at the same size on screen. The dashed outline is a cut
+// line and takes no space.
 .admin-flow__sheet {
+  padding: 1rem 0 3rem;
+  overflow-x: auto;
+}
+
+.admin-flow__page {
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(auto-fill, 3cm);
-  justify-content: center;
-  margin: 1rem 0 3rem;
+  grid-template-columns: repeat(6, 3cm);
+  align-content: start;
+  width: 21cm;
+  height: 29.7cm;
+  padding: 2.85cm 1.5cm;
+  margin: 0 auto 1rem;
+  background: $white;
 }
 
 .admin-flow__tile {
@@ -386,8 +411,6 @@ export default defineComponent({
   padding: 0.2cm;
   outline: 0.5px dashed $grey-200;
   outline-offset: -0.25px;
-  background: $white;
-  break-inside: avoid;
 }
 
 .admin-flow__qr {
@@ -411,7 +434,8 @@ export default defineComponent({
 }
 
 @page {
-  margin: 10mm;
+  size: a4;
+  margin: 0;
 }
 
 // The app shell is a fixed, non-scrolling flex column: let the sheet flow over
@@ -438,8 +462,18 @@ export default defineComponent({
     }
 
     .admin-flow__sheet {
-      justify-content: start;
+      padding: 0;
+    }
+
+    // Auto height so rounding can never spill onto a blank extra page.
+    .admin-flow__page {
+      height: auto;
       margin: 0;
+      break-after: page;
+
+      &:last-child {
+        break-after: auto;
+      }
     }
   }
 }
