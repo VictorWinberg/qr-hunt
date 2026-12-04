@@ -28,6 +28,9 @@
  *           type: string
  *         photo:
  *           type: string
+ *         created_at:
+ *           type: string
+ *           format: date-time
  */
 
 const { keyValuePairs } = require("../utils");

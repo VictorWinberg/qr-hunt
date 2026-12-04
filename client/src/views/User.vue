@@ -1,15 +1,13 @@
 <template>
   <div ref="userWrapper" class="user-wrapper">
     <div>
-      <div class="user-header" :class="{ 'user-header--public': !isMe }">
+      <div class="user-header">
         <div
           class="user-header__photo async async--img"
           :style="{ backgroundImage: `url(${user.photo})` }"
         ></div>
         <h1 class="user-header__title async async--text">{{ user.name }}</h1>
-        <p v-if="isMe" class="user-header__email async async--text">
-          {{ user.email }}
-        </p>
+        <p class="user-header__subtitle async async--text">{{ subtitle }}</p>
       </div>
 
       <div class="user-xp">
@@ -116,6 +114,15 @@ export default defineComponent({
   computed: {
     isMe() {
       return this.$route.name === "User";
+    },
+    subtitle() {
+      if (this.isMe) return this.user.email;
+      if (!this.user.createdAt) return "";
+      const date = new Intl.DateTimeFormat(this.$i18n.locale, {
+        month: "long",
+        year: "numeric"
+      }).format(new Date(this.user.createdAt));
+      return this.$t("user.member-since", { date });
     },
     rewindYear
   },
@@ -273,7 +280,7 @@ export default defineComponent({
   align-self: end;
 }
 
-.user-header__email {
+.user-header__subtitle {
   grid-area: bottom;
 }
 
@@ -352,11 +359,6 @@ export default defineComponent({
 
   .user-header__photo {
     margin: 0 1rem 0 auto;
-  }
-
-  .user-header--public .user-header__title {
-    grid-row: top / bottom;
-    align-self: center;
   }
 }
 </style>

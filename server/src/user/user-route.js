@@ -18,6 +18,7 @@ module.exports = ({ app, db, isLoggedIn }) => {
     "id",
     "name",
     "photo",
+    "created_at",
     "streak",
     "max_streak",
     "xp",

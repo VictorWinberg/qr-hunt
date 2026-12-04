@@ -170,6 +170,7 @@
     "title": "Inställningar"
   },
   "user": {
-    "experience-points": "xp"
+    "experience-points": "xp",
+    "member-since": "Jagar sedan {date}"
   }
 }

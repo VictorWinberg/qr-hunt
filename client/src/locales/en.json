@@ -170,6 +170,7 @@
     "title": "Settings"
   },
   "user": {
-    "experience-points": "xp"
+    "experience-points": "xp",
+    "member-since": "Hunting since {date}"
   }
 }
