@@ -17,8 +17,6 @@ function now() {
   return dayjs().tz(TZ);
 }
 
-// True when `date` is on or after this calendar year's anniversary of `since`,
-// at least one full year later. 29 February falls on 28 February in other years.
 function hasAnniversaryPassed(since, date = now()) {
   if (!since) return false;
   const start = parse(since);
