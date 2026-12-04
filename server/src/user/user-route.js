@@ -13,26 +13,13 @@ module.exports = ({ app, db, isLoggedIn }) => {
   const User = require("./user-model")(db);
   const Level = require("./user-level");
 
-  // The only fields that may be returned about a user other than the caller.
-  const PUBLIC_FIELDS = [
-    "id",
-    "name",
-    "photo",
-    "created_at",
-    "streak",
-    "max_streak",
-    "xp",
-    "score",
-    "dist",
-    "rank",
-    "lvl",
-    "lvlXp",
-    "reqLvlXp"
-  ];
+  // Fields that must never be returned about a user other than the caller.
+  const HIDDEN_FIELDS = ["email", "username", "locale", "is_admin"];
 
   const toPublic = user =>
-    PUBLIC_FIELDS.reduce(
-      (res, key) => (key in user ? { ...res, [key]: user[key] } : res),
+    Object.keys(user).reduce(
+      (res, key) =>
+        HIDDEN_FIELDS.includes(key) ? res : { ...res, [key]: user[key] },
       {}
     );
 
