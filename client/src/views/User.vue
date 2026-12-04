@@ -8,8 +8,15 @@
         ></div>
         <h1 class="user-header__title async async--text">{{ user.name }}</h1>
         <p class="user-header__subtitle async async--text">
-          <span v-if="memberSince">{{ memberSince }}</span>
-          <span v-if="monthStats">{{ monthStats }}</span>
+          <span v-if="monthEntry" :title="monthStats">
+            <i class="fa fa-trophy"></i> #{{ monthEntry.rank }}
+          </span>
+          <span v-if="monthEntry" :title="monthStats">
+            <i class="fas fa-qrcode"></i> {{ monthEntry.score }}
+          </span>
+          <span v-if="user.createdAt" :title="memberSince">
+            <i class="fas fa-calendar-alt"></i> {{ memberYear }}
+          </span>
         </p>
       </div>
 
@@ -124,6 +131,9 @@ export default defineComponent({
       if (!this.monthEntry) return "";
       const { rank, score } = this.monthEntry;
       return this.$t("user.month-stats", { rank, count: score }, score);
+    },
+    memberYear() {
+      return new Date(this.user.createdAt).getFullYear();
     },
     memberSince() {
       if (!this.user.createdAt) return "";
@@ -305,8 +315,9 @@ export default defineComponent({
 .user-header__subtitle {
   grid-area: bottom;
 
-  span {
-    display: block;
+  span + span::before {
+    margin: 0 0.4em;
+    content: "·";
   }
 }
 
