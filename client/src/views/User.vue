@@ -7,7 +7,17 @@
           :style="{ backgroundImage: `url(${user.photo})` }"
         ></div>
         <h1 class="user-header__title async async--text">{{ user.name }}</h1>
-        <p class="user-header__email async async--text">{{ user.email }}</p>
+        <p class="user-header__subtitle async async--text">
+          <span v-if="monthEntry" :title="monthStats">
+            <i class="fa fa-trophy"></i> #{{ monthEntry.rank }}
+          </span>
+          <span v-if="monthEntry" :title="monthStats">
+            <i class="fas fa-qrcode"></i> {{ monthEntry.score }}
+          </span>
+          <span v-if="user.createdAt" :title="memberSince">
+            <i class="fas fa-calendar-alt"></i> {{ memberYear }}
+          </span>
+        </p>
       </div>
 
       <div class="user-xp">
@@ -95,6 +105,7 @@ import UserLeaderboard from "@/components/UserLeaderboard.vue";
 import UserSettings from "@/components/UserSettings.vue";
 import Flame from "@/components/Flame.vue";
 import { rewindYear } from "@/utils/rewind";
+import { now } from "@/plugins/dayjs";
 
 export default defineComponent({
   components: {
@@ -106,6 +117,7 @@ export default defineComponent({
   data() {
     return {
       user: {},
+      monthEntry: null,
       activeTab: 0,
       tabContentHeight: 0,
       tabs: []
@@ -114,6 +126,22 @@ export default defineComponent({
   computed: {
     isMe() {
       return this.$route.name === "User";
+    },
+    monthStats() {
+      if (!this.monthEntry) return "";
+      const { rank, score } = this.monthEntry;
+      return this.$t("user.month-stats", { rank, count: score }, score);
+    },
+    memberYear() {
+      return new Date(this.user.createdAt).getFullYear();
+    },
+    memberSince() {
+      if (!this.user.createdAt) return "";
+      const date = new Intl.DateTimeFormat(this.$i18n.locale, {
+        month: "long",
+        year: "numeric"
+      }).format(new Date(this.user.createdAt));
+      return this.$t("user.member-since", { date });
     },
     rewindYear
   },
@@ -144,6 +172,19 @@ export default defineComponent({
       clearTimeout(reset);
 
       this.user = user.err ? {} : user.data;
+      this.fetchMonthEntry(this.user.id);
+    },
+    async fetchMonthEntry(userId) {
+      this.monthEntry = null;
+      if (userId == null) return;
+
+      const month = now().startOf("month");
+      const from = month.format("YYYY-MM-DD");
+      const to = month.add(1, "month").format("YYYY-MM-DD");
+      const leaderboard = await api.get(`/api/leaderboard/${from}/${to}`);
+      if (leaderboard.err || this.user.id !== userId) return;
+
+      this.monthEntry = leaderboard.data.find(({ id }) => id === userId);
     },
     setTabs() {
       const { params } = this.$route;
@@ -271,8 +312,13 @@ export default defineComponent({
   align-self: end;
 }
 
-.user-header__email {
+.user-header__subtitle {
   grid-area: bottom;
+
+  span + span::before {
+    margin: 0 0.4em;
+    content: "·";
+  }
 }
 
 .user-header__photo {

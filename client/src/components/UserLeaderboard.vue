@@ -43,7 +43,7 @@
             ></div>
           </td>
           <td>
-            {{ user.name || user.username }}
+            {{ user.name }}
             <span
               v-if="user.streak > 2"
               class="leaderboard__streak"

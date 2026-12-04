@@ -171,6 +171,8 @@
     "title": "Settings"
   },
   "user": {
-    "experience-points": "xp"
+    "experience-points": "xp",
+    "month-stats": "#{rank} this month · {count} shard | #{rank} this month · {count} shards",
+    "member-since": "Hunting since {date}"
   }
 }

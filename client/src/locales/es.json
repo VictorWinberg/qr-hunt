@@ -171,6 +171,8 @@
     "title": "Configuraciones"
   },
   "user": {
-    "experience-points": "xp"
+    "experience-points": "xp",
+    "month-stats": "#{rank} este mes · {count} fragmento | #{rank} este mes · {count} fragmentos",
+    "member-since": "Cazando desde {date}"
   }
 }

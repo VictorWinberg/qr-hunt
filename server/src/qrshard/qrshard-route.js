@@ -129,7 +129,7 @@ module.exports = ({ app, db, isLoggedIn }) => {
    *                         type: integer
    *                       comment:
    *                         type: string
-   *                       username:
+   *                       name:
    *                         type: string
    *                       created_at:
    *                         type: string

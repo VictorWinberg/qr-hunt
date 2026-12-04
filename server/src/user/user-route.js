@@ -13,6 +13,16 @@ module.exports = ({ app, db, isLoggedIn }) => {
   const User = require("./user-model")(db);
   const Level = require("./user-level");
 
+  // Fields that must never be returned about a user other than the caller.
+  const HIDDEN_FIELDS = ["email", "username", "locale", "is_admin"];
+
+  const toPublic = user =>
+    Object.keys(user).reduce(
+      (res, key) =>
+        HIDDEN_FIELDS.includes(key) ? res : { ...res, [key]: user[key] },
+      {}
+    );
+
   const setProps = keys => (user, idx = 0, users = []) => {
     const prevUser = idx === 0 ? {} : users[idx - 1];
     const eqRank = user.score === prevUser.score && user.dist === prevUser.dist;
@@ -108,14 +118,14 @@ module.exports = ({ app, db, isLoggedIn }) => {
    *             schema:
    *               type: array
    *               items:
-   *                 $ref: '#/components/schemas/User'
+   *                 $ref: '#/components/schemas/PublicUser'
    *               minItems: 3
    */
 
   app.get("/api/users", isLoggedIn, async (_, res, next) => {
     const { users, err } = await User.getAll();
     if (err) return next(err);
-    return res.send(users.map(setProps(["lvl"])));
+    return res.send(users.map(setProps(["lvl"])).map(toPublic));
   });
 
   /**
@@ -136,7 +146,7 @@ module.exports = ({ app, db, isLoggedIn }) => {
    *         content:
    *           application/json:
    *             schema:
-   *               $ref: '#/components/schemas/User'
+   *               $ref: '#/components/schemas/PublicUser'
    */
 
   app.get("/api/users/:id", isLoggedIn, async (req, res, next) => {
@@ -145,7 +155,7 @@ module.exports = ({ app, db, isLoggedIn }) => {
 
     if (err) return next(err);
     if (!user) return res.sendStatus(404);
-    return res.send(setProps(["lvl", "lvlXp", "reqLvlXp"])(user));
+    return res.send(toPublic(setProps(["lvl", "lvlXp", "reqLvlXp"])(user)));
   });
 
   /**
@@ -175,7 +185,7 @@ module.exports = ({ app, db, isLoggedIn }) => {
    *             schema:
    *               type: array
    *               items:
-   *                 $ref: '#/components/schemas/User'
+   *                 $ref: '#/components/schemas/PublicUser'
    *               minItems: 3
    */
 
@@ -194,7 +204,7 @@ module.exports = ({ app, db, isLoggedIn }) => {
     mapValues(user => (user.dist = dists[user.id]))(users);
     users.sort((a, b) => b.score - a.score || b.dist - a.dist);
 
-    return res.send(users.map(setProps(["rank", "lvl"])));
+    return res.send(users.map(setProps(["rank", "lvl"])).map(toPublic));
   });
 
   async function getUserShardDistance(from, to) {
