@@ -88,7 +88,7 @@ export default {
 .user-achievements {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(100px, max-content));
-  grid-gap: 0.5rem;
+  gap: 0.5rem;
   justify-content: center;
 }
 

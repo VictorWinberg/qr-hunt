@@ -112,8 +112,8 @@ export default {};
       #d43300 0%,
       #ef5a00 95%
     );
+    border-radius: 0 40% 60%;
     filter: drop-shadow(0 0 10px #d43322);
-    border-radius: 0 40% 60% 40%;
     transform: scaleX(0.8) rotate(45deg);
   }
 
@@ -124,8 +124,8 @@ export default {};
     width: 10px;
     height: 10px;
     background-color: #ef5a00;
-    filter: drop-shadow(0 0 10px #d43322);
     border-radius: 50%;
+    filter: drop-shadow(0 0 10px #d43322);
     animation: particleUp 2s ease-out 0;
     animation-iteration-count: infinite;
     animation-fill-mode: both;
@@ -147,8 +147,8 @@ export default {};
     width: 80%;
     height: 80%;
     background-color: #ef5a00;
+    border-radius: 0 40% 60%;
     filter: drop-shadow(0 0 10px #d43322);
-    border-radius: 0 40% 60% 40%;
     transform: scaleX(0.8) rotate(45deg);
   }
 
@@ -159,8 +159,8 @@ export default {};
     width: 15px;
     height: 15px;
     background-color: #ef5a00;
-    filter: drop-shadow(0 0 10px #d43322);
     border-radius: 50%;
+    filter: drop-shadow(0 0 10px #d43322);
     transform: scaleX(0.8) rotate(45deg);
     animation: particleUp 2s ease-out 0;
     animation-iteration-count: infinite;
@@ -183,8 +183,8 @@ export default {};
     width: 80%;
     height: 80%;
     background-color: #ef5a00;
+    border-radius: 0 40% 60%;
     filter: drop-shadow(0 0 10px #d43322);
-    border-radius: 0 40% 60% 40%;
     transform: scaleX(0.8) rotate(45deg);
   }
 
@@ -195,8 +195,8 @@ export default {};
     width: 10%;
     height: 10%;
     background-color: #ef5a00;
-    filter: drop-shadow(0 0 10px #d43322);
     border-radius: 50%;
+    filter: drop-shadow(0 0 10px #d43322);
     animation: particleUp 3s infinite ease-out 0;
     animation-fill-mode: both;
   }
@@ -209,8 +209,8 @@ export default {};
   width: 75%;
   height: 75%;
   background-color: #ff7800;
+  border-radius: 0 40% 100%;
   filter: blur(10px);
-  border-radius: 0 40% 100% 40%;
   transform: scaleX(0.8) rotate(45deg);
   animation: glow 2s ease-out 0;
   animation-iteration-count: infinite;

@@ -60,7 +60,7 @@ export default defineComponent({
     this.initScanner();
   },
   beforeUnmount() {
-    this.scanner && this.scanner.destroy();
+    if (this.scanner) this.scanner.destroy();
     clearTimeout(this.timeout);
   },
   methods: {
@@ -168,11 +168,11 @@ export default defineComponent({
 }
 
 #qrscan {
-  object-fit: cover;
   width: auto;
   min-width: 100%;
   height: auto;
   min-height: 100%;
+  object-fit: cover;
 }
 
 @keyframes scanning {

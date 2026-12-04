@@ -107,22 +107,24 @@ const show = (options: SnackbarOptions): void => {
     }, merged.duration);
   }
 
-  snackbar.addEventListener("transitionend", function onTransitionEnd(
-    event: TransitionEvent
-  ) {
-    if (event.propertyName === "opacity" && this.style.opacity === "0") {
-      merged.onClose(this);
-      this.parentElement?.removeChild(this);
-      if (current === this) {
-        current = null;
+  snackbar.addEventListener(
+    "transitionend",
+    function onTransitionEnd(event: TransitionEvent) {
+      if (event.propertyName === "opacity" && this.style.opacity === "0") {
+        merged.onClose(this);
+        this.parentElement?.removeChild(this);
+        if (current === this) {
+          current = null;
+        }
       }
     }
-  });
+  );
 
   current = snackbar;
   document.body.appendChild(snackbar);
   snackbar.style.opacity = "1";
-  snackbar.className = `snackbar-container ${merged.customClass} snackbar-pos ${merged.pos}`.trim();
+  snackbar.className =
+    `snackbar-container ${merged.customClass} snackbar-pos ${merged.pos}`.trim();
 };
 
 const close = (): void => {

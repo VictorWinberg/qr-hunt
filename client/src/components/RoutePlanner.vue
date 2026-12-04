@@ -236,7 +236,9 @@ export default defineComponent({
   overflow: hidden;
   pointer-events: none;
   box-shadow: $bottom-sheet-shadow;
-  transition: all 200ms 0ms, height 500ms;
+  transition:
+    all 200ms 0ms,
+    height 500ms;
 
   &.open {
     height: $route-planner-panel-height;
@@ -280,6 +282,7 @@ export default defineComponent({
 
 .route-planner__mode {
   @include route-control;
+
   flex: 1;
   padding: 0.5em;
 
@@ -308,6 +311,7 @@ export default defineComponent({
 
 .route-planner__input {
   @include route-control;
+
   box-sizing: border-box;
   flex-shrink: 0;
   width: 5.5em;
@@ -325,6 +329,7 @@ export default defineComponent({
 
 .route-planner__btn {
   @include route-control;
+
   flex: 1;
   height: 3em;
   padding: 0.6em;
@@ -357,6 +362,7 @@ export default defineComponent({
 
 .route-planner__alt-btn {
   @include route-control;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -410,8 +416,8 @@ export default defineComponent({
 .route-planner__stop-title {
   flex: 1;
   overflow: hidden;
-  text-align: left;
   text-overflow: ellipsis;
+  text-align: left;
   white-space: nowrap;
 }
 

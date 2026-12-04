@@ -109,9 +109,9 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 0;
+  appearance: none;
   background-color: transparent;
   border: none;
-  appearance: none;
 }
 
 .select-language,
@@ -123,8 +123,8 @@ export default {
   padding: 1rem 2rem;
   margin: 1rem;
   color: white;
-  text-decoration: none;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
 }
 

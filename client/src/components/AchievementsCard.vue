@@ -96,7 +96,7 @@ export default {
   font-size: 0.8rem;
   font-weight: bold;
   color: $white;
-  background-color: currentColor;
+  background-color: currentcolor;
 
   &::before,
   &::after {
@@ -108,13 +108,13 @@ export default {
 
   &::before {
     top: -20px;
-    border-bottom: 20px solid currentColor;
+    border-bottom: 20px solid currentcolor;
     transform: translateY(0.1px);
   }
 
   &::after {
     bottom: -20px;
-    border-top: 20px solid currentColor;
+    border-top: 20px solid currentcolor;
     transform: translateY(-0.1px);
   }
 }
@@ -147,7 +147,9 @@ export default {
   background: #9b2;
   border: 1px solid #8a1;
   border-radius: 4px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15) inset, 0 6px 10px rgba(0, 0, 0, 0.15);
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.15) inset,
+    0 6px 10px rgba(0, 0, 0, 0.15);
 
   &::before,
   &::after {

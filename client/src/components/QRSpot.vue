@@ -99,7 +99,10 @@ export default defineComponent({
     bottom: -65px;
     left: $qr-spot-compact-inset-x;
     height: 0;
-    transition: bottom 500ms 0ms, left 0ms 500ms, right 0ms 500ms,
+    transition:
+      bottom 500ms 0ms,
+      left 0ms 500ms,
+      right 0ms 500ms,
       height 500ms 0ms;
   }
 
@@ -108,7 +111,9 @@ export default defineComponent({
     bottom: $qr-spot-info-bottom;
     left: $qr-spot-compact-inset-x;
     height: $qr-spot-info-height;
-    transition: all 300ms 200ms, height 500ms 0ms;
+    transition:
+      all 300ms 200ms,
+      height 500ms 0ms;
 
     .qrspot-title {
       font-size: 24px;
@@ -120,7 +125,9 @@ export default defineComponent({
     bottom: 0;
     left: 0;
     height: $qr-spot-panel-height;
-    transition: all 200ms 0ms, height 500ms;
+    transition:
+      all 200ms 0ms,
+      height 500ms;
 
     .qrspot-title {
       font-size: 32px;
