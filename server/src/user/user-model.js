@@ -84,22 +84,30 @@ const SELECT_USERS_SQL_FULL = `
   LEFT JOIN streak_count USING (id)
 `;
 
-const SELECT_USERS_SQL_DATE = (from, to) => `
+const SELECT_USERS_SQL_DATE = `
   WITH qrshards_count AS (
     ${SELECT_QR_SHARDS_SQL()}
   ), achievements_count AS (
     ${SELECT_ACHIEVEMENTS_SQL()}
   ), qrshards_date_count AS (
     ${SELECT_QR_SHARDS_SQL(
-      `qrshards.created_at >= '${from}' AND qrshards.created_at < '${to}'`
+      `qrshards.created_at >= $1 AND qrshards.created_at < $2`
     )}
+  ), user_shards AS (
+    ${SELECT_DISTINCT_QRSHARDS_SQL()}
+  ), last_gap AS (
+    ${SELECT_LAST_GAP_SQL()}
+  ), streak_count AS (
+    ${SELECT_STREAK_SQL()}
   )
 
   ${SELECT_USERS_SQL(`, qrshards_date_count.qrshards_score AS score,
+    COALESCE(streak, 0) AS streak,
     COALESCE(qrshards_count.qrshards_score, 0) + COALESCE(achievements_score, 0) AS xp`)}
   LEFT JOIN qrshards_count USING (id)
   LEFT JOIN achievements_count USING (id)
   LEFT JOIN qrshards_date_count USING (id)
+  LEFT JOIN streak_count USING (id)
   WHERE qrshards_date_count.qrshards_score IS NOT NULL
 `;
 
@@ -151,9 +159,9 @@ module.exports = db => ({
   },
 
   getAllScoreDate: async (from, to) => {
-    const sql = `${SELECT_USERS_SQL_DATE(from, to)}
+    const sql = `${SELECT_USERS_SQL_DATE}
         ORDER BY score DESC, name, username, id`;
-    const { rows, err } = await db.query(sql);
+    const { rows, err } = await db.query(sql, [from, to]);
     return { users: rows, err };
   },
 

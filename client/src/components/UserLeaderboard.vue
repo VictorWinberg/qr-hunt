@@ -42,7 +42,10 @@
               :style="{ backgroundImage: `url(${user.photo})` }"
             ></div>
           </td>
-          <td>{{ user.name || user.username }}</td>
+          <td>
+            {{ user.name || user.username }}
+            <span v-if="user.streak > 2">🔥</span>
+          </td>
           <td align="right">{{ (user.dist / 1000).toFixed(1) }}</td>
           <td align="right">{{ user.score }}</td>
         </tr>
