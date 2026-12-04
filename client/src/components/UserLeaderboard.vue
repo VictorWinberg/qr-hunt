@@ -42,7 +42,15 @@
               :style="{ backgroundImage: `url(${user.photo})` }"
             ></div>
           </td>
-          <td>{{ user.name || user.username }}</td>
+          <td>
+            {{ user.name || user.username }}
+            <img
+              v-if="user.streak > 2"
+              class="user__streak"
+              src="@/assets/fire.svg"
+              alt="🔥"
+            />
+          </td>
           <td align="right">{{ (user.dist / 1000).toFixed(1) }}</td>
           <td align="right">{{ user.score }}</td>
         </tr>
@@ -181,5 +189,10 @@ export default defineComponent({
   background-position: center;
   background-size: cover;
   border-radius: 50%;
+}
+
+.user__streak {
+  height: 1em;
+  vertical-align: -0.1em;
 }
 </style>
