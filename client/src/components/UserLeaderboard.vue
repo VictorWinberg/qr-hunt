@@ -44,7 +44,13 @@
           </td>
           <td>
             {{ user.name || user.username }}
-            <span v-if="user.streak > 2">🔥</span>
+            <span
+              v-if="user.streak > 2"
+              class="leaderboard__streak"
+              :title="$t('leaderboard.streak', { count: user.streak })"
+            >
+              🔥 {{ user.streak }}
+            </span>
           </td>
           <td align="right">{{ (user.dist / 1000).toFixed(1) }}</td>
           <td align="right">{{ user.score }}</td>
@@ -175,6 +181,11 @@ export default defineComponent({
   td {
     padding: 0.5rem;
   }
+}
+
+.leaderboard__streak {
+  font-size: 0.85em;
+  white-space: nowrap;
 }
 
 .user__photo {
