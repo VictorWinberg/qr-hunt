@@ -10,7 +10,7 @@ import markerUsed from "@/assets/qr-spot-marker--used.svg";
 import positionButton from "@/assets/position-button.svg";
 
 setTimeout(() => {
-  const { locale } = i18n;
+  const locale = i18n.locale.value;
   const t = translations[locale as SupportedLocale];
 
   switch (new URLSearchParams(window.location.search).get("intro")) {

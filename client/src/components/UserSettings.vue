@@ -11,7 +11,7 @@
       <div class="select-language">
         {{ $t("settings.language-option") }}
         <select :value="user.locale" @change="setLocale">
-          <option :value="null">
+          <option value="">
             {{ $t("settings.browser-language") }}
           </option>
           <option
@@ -56,9 +56,9 @@ export default {
     async setLocale(event) {
       const locale = event.target.value || null;
       if (locale) {
-        i18n.locale = locale;
+        i18n.locale.value = locale;
       } else {
-        i18n.locale = navigator.language.split("-")[0];
+        i18n.locale.value = navigator.language.split("-")[0];
       }
       await api.put("/api/user", { body: JSON.stringify({ locale }) });
     },

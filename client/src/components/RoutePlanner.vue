@@ -127,7 +127,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState, mapActions } from "pinia";
 import { useUserStore } from "@/store/store-user";
 import { useQRSpotStore } from "@/store/store-qr-spot";
@@ -140,7 +140,7 @@ import {
 import { distance, formatDistance } from "@/utils/geo";
 import { isRouteStopCollectedToday } from "@/route-planning/spotCollection";
 
-export default Vue.extend({
+export default defineComponent({
   name: "RoutePlanner",
   data() {
     return { ROUTE_PLAN_MODE };

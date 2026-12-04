@@ -15,7 +15,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState, mapActions } from "pinia";
 import { useScanStore } from "@/store/store-scan";
 import { usePopupStore } from "@/store/store-popup";
@@ -25,7 +25,7 @@ import QRScanner from "qr-scanner";
 import { QR_SPOT_PANEL } from "@/constants";
 import { findCamera } from "@/utils/camera";
 
-export default Vue.extend({
+export default defineComponent({
   name: "QRScanner",
   data() {
     return {
@@ -59,7 +59,7 @@ export default Vue.extend({
 
     this.initScanner();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.scanner && this.scanner.destroy();
     clearTimeout(this.timeout);
   },

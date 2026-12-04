@@ -1,35 +1,12 @@
 import { fileURLToPath, URL } from "node:url";
 
-import vue from "@vitejs/plugin-vue2";
+import vue from "@vitejs/plugin-vue";
 import { visualizer } from "rollup-plugin-visualizer";
-import { defineConfig, loadEnv, Plugin } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 // VITE_* vars live in the repo root .env (same file as the server uses).
 const envDir = fileURLToPath(new URL("..", import.meta.url));
-
-// vue2-google-maps ships CommonJS mixed with .vue files, which Vite cannot
-// bundle. Load its ESM source instead and replace the few require() calls.
-// Goes away together with the library in the Vue 3 migration.
-const gmapSrc = fileURLToPath(
-  new URL("./node_modules/vue2-google-maps/src/", import.meta.url)
-);
-const vue2GoogleMapsEsm = (): Plugin => ({
-  name: "vue2-google-maps-esm",
-  enforce: "pre",
-  transform(code, id) {
-    if (!id.startsWith(gmapSrc) || id.includes("?vue")) return;
-    return code
-      .replace(
-        /export default \(function \(x\) \{ return x\.default \|\| x \}\)\(require\('(.+?)'\)\)/,
-        "import impl from '$1'\nexport default impl"
-      )
-      .replace(
-        /const Cluster = [^]*?require\('\.\/components\/cluster'\)\)/,
-        "const Cluster = undefined"
-      );
-  }
-});
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, envDir, "VITE_");
@@ -44,11 +21,15 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
-        "vue2-google-maps": `${gmapSrc}main.js`
+        // The package's "browser" export is a UMD build, which pulls in a
+        // second (CJS) copy of Vue including the template compiler.
+        "vue3-google-map": fileURLToPath(
+          new URL(
+            "./node_modules/vue3-google-map/dist/index.mjs",
+            import.meta.url
+          )
+        )
       }
-    },
-    optimizeDeps: {
-      exclude: ["vue2-google-maps"]
     },
     server: {
       port: 8080,
@@ -65,7 +46,6 @@ export default defineConfig(({ mode }) => {
       }
     },
     plugins: [
-      vue2GoogleMapsEsm(),
       vue(),
       VitePWA({
         // Same URL as the Vue CLI build, so installed apps pick up the new worker.

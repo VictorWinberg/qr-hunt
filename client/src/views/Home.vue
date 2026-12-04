@@ -9,12 +9,12 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import GoogleMaps from "../components/GoogleMaps.vue";
 import RoutePlanner from "../components/RoutePlanner.vue";
 import QRSpot from "../components/QRSpot.vue";
 
-export default Vue.extend({
+export default defineComponent({
   name: "Home",
   components: { GoogleMaps, RoutePlanner, QRSpot }
 });

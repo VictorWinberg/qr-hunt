@@ -15,12 +15,12 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapActions } from "pinia";
 import { useScanStore } from "@/store/store-scan";
 import { usePopupStore } from "@/store/store-popup";
 
-export default Vue.extend({
+export default defineComponent({
   name: "Footer",
   data() {
     return {

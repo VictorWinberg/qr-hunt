@@ -154,7 +154,7 @@ export const useRouteStore = defineStore("route", {
       if (this.mode === ROUTE_PLAN_MODE.COUNT) {
         alternatives = planRouteAlternativesByCount(markers, start, value, end);
         if (!alternatives.length) {
-          Snackbar.warn(i18n.t("route-planner.empty-pool") as string);
+          Snackbar.warn(i18n.t("route-planner.empty-pool"));
           this.clear();
           return;
         }
@@ -167,7 +167,7 @@ export const useRouteStore = defineStore("route", {
       } else {
         alternatives = planRouteAlternativesByTime(markers, start, value, end);
         if (!alternatives.length) {
-          Snackbar.warn(i18n.t("route-planner.time-too-short") as string);
+          Snackbar.warn(i18n.t("route-planner.time-too-short"));
           this.clear();
           return;
         }

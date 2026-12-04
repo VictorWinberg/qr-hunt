@@ -2,9 +2,11 @@
   <div id="app">
     <SignIn />
     <Header />
-    <keep-alive>
-      <router-view :key="$route.name" />
-    </keep-alive>
+    <router-view v-slot="{ Component }">
+      <keep-alive>
+        <component :is="Component" :key="$route.name" />
+      </keep-alive>
+    </router-view>
     <QRScanner v-if="scanning" />
     <transition name="fade">
       <Popup v-if="popup" />
@@ -14,7 +16,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState } from "pinia";
 import { useScanStore } from "@/store/store-scan";
 import { usePopupStore } from "@/store/store-popup";
@@ -24,7 +26,7 @@ import SignIn from "@/components/SignIn.vue";
 import QRScanner from "@/components/QRScanner.vue";
 import Popup from "@/components/Popup.vue";
 
-export default Vue.extend({
+export default defineComponent({
   name: "App",
   components: { Header, Footer, SignIn, QRScanner, Popup },
   computed: {

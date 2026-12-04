@@ -30,7 +30,6 @@
 </template>
 
 <script>
-import Vue from "vue";
 import EventBus from "@/plugins/event-bus";
 import AchievementsCard from "@/components/AchievementsCard.vue";
 import { EVENT_TYPE } from "@/constants";
@@ -54,7 +53,7 @@ export default {
     this.fetchAchievements();
     EventBus.$on(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchAchievements);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     EventBus.$off(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchAchievements);
   },
   methods: {
@@ -65,7 +64,7 @@ export default {
       } else {
         this.selectedAchievement = achievement;
       }
-      Vue.nextTick(() => {
+      this.$nextTick(() => {
         const element = this.$refs?.selectedAchievement?.$el;
         if (element) {
           document.getElementById("app").appendChild(element);

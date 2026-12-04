@@ -1,15 +1,16 @@
 /* eslint-disable no-console */
 
-import Vue from "vue";
+import { App } from "vue";
 import * as Sentry from "@sentry/vue";
 
 const publicKey = "785c1ccde4314c398c91d4b78e9ae3ee";
 const domain = "o1006021.ingest.sentry.io";
 const projectId = "5966493";
 
-if (import.meta.env.PROD) {
+export function initSentry(app: App): void {
+  if (!import.meta.env.PROD) return;
   Sentry.init({
-    Vue,
+    app,
     dsn: `https://${publicKey}@${domain}/${projectId}`,
     beforeSend: (event, hint) => {
       if (hint) {

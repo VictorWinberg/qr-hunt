@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState, mapActions } from "pinia";
 import { useUserStore } from "@/store/store-user";
 import { EVENT_TYPE } from "@/constants";
@@ -18,14 +18,14 @@ import { api } from "@/utils/api";
 import EventBus from "@/plugins/event-bus";
 import SignInGoogle from "@/components/SignInGoogle.vue";
 
-export default Vue.extend({
+export default defineComponent({
   components: { SignInGoogle },
   computed: mapState(useUserStore, ["status", "isAuthenticated"]),
   async created() {
     this.fetchUser();
     EventBus.$on(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchUser);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     EventBus.$off(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchUser);
   },
   methods: {
