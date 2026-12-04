@@ -5,10 +5,6 @@
   "admin": {
     "title": "QR codes",
     "summary": "{total} codes · {unused} unused · {linked} linked",
-    "generate-label": "New codes",
-    "generate": "Generate",
-    "print-unused": "Print unused ({count})",
-    "print-selected": "Print selected ({count})",
     "filter-all": "All",
     "filter-unused": "Unused",
     "filter-linked": "Linked",
@@ -20,9 +16,18 @@
     "state-inactive": "Inactive",
     "state-missing": "Missing",
     "show-on-map": "Show on map",
-    "print-back": "Back",
-    "print-count": "{count} codes",
-    "print": "Print"
+    "new": "New QR codes",
+    "step-amount": "1. Amount",
+    "step-print": "2. Print",
+    "step-publish": "3. Publish",
+    "amount-label": "How many codes?",
+    "next": "Next",
+    "cancel": "Cancel",
+    "print": "Print",
+    "publish": "Publish {count} codes",
+    "discard-title": "Discard codes",
+    "discard-text": "The printed codes will not work unless you publish them.",
+    "discard": "Discard"
   },
   "common": {
     "delete": "Delete",

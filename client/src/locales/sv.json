@@ -5,10 +5,6 @@
   "admin": {
     "title": "QR-koder",
     "summary": "{total} koder · {unused} oanvända · {linked} kopplade",
-    "generate-label": "Nya koder",
-    "generate": "Skapa",
-    "print-unused": "Skriv ut oanvända ({count})",
-    "print-selected": "Skriv ut valda ({count})",
     "filter-all": "Alla",
     "filter-unused": "Oanvända",
     "filter-linked": "Kopplade",
@@ -20,9 +16,18 @@
     "state-inactive": "Inaktiv",
     "state-missing": "Försvunnen",
     "show-on-map": "Visa på kartan",
-    "print-back": "Tillbaka",
-    "print-count": "{count} koder",
-    "print": "Skriv ut"
+    "new": "Nya QR-koder",
+    "step-amount": "1. Antal",
+    "step-print": "2. Skriv ut",
+    "step-publish": "3. Publicera",
+    "amount-label": "Hur många koder?",
+    "next": "Nästa",
+    "cancel": "Avbryt",
+    "print": "Skriv ut",
+    "publish": "Publicera {count} koder",
+    "discard-title": "Kasta koderna",
+    "discard-text": "De utskrivna koderna fungerar inte om du inte publicerar dem.",
+    "discard": "Kasta"
   },
   "common": {
     "delete": "Ta bort",

@@ -1,6 +1,5 @@
-const { v4: uuidv4 } = require("uuid");
-
 const MAX_QRCODES_PER_REQUEST = 100;
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 module.exports = ({ app, db, isLoggedIn, isAdmin }) => {
   const QRCode = require("./qrcode-model")(db);
@@ -33,7 +32,7 @@ module.exports = ({ app, db, isLoggedIn, isAdmin }) => {
    * @swagger
    * /qrcodes:
    *   post:
-   *     summary: Generate new QRCodes
+   *     summary: Publish new QRCodes, generated (and printed) by the client
    *     tags:
    *       - QRCode
    *     requestBody:
@@ -42,11 +41,13 @@ module.exports = ({ app, db, isLoggedIn, isAdmin }) => {
    *           schema:
    *             type: object
    *             properties:
-   *               count:
-   *                 type: integer
-   *                 minimum: 1
-   *                 maximum: 100
-   *                 default: 1
+   *               uuids:
+   *                 type: array
+   *                 minItems: 1
+   *                 maxItems: 100
+   *                 items:
+   *                   type: string
+   *                   format: uuid
    *     responses:
    *       200:
    *         content:
@@ -56,23 +57,24 @@ module.exports = ({ app, db, isLoggedIn, isAdmin }) => {
    *               items:
    *                 $ref: '#/components/schemas/QRCode'
    *       400:
-   *         description: count is not an integer between 1 and 100
+   *         description: uuids is not a list of 1 to 100 unique uuids
    */
 
   app.post("/api/qrcodes", isLoggedIn, isAdmin, async (req, res, next) => {
     const { user = {}, body = {} } = req;
-    const { count = 1 } = body;
+    const { uuids } = body;
     if (
-      !Number.isInteger(count) ||
-      count < 1 ||
-      count > MAX_QRCODES_PER_REQUEST
+      !Array.isArray(uuids) ||
+      uuids.length < 1 ||
+      uuids.length > MAX_QRCODES_PER_REQUEST ||
+      new Set(uuids).size !== uuids.length ||
+      !uuids.every(uuid => typeof uuid === "string" && UUID.test(uuid))
     ) {
       return res
         .status(400)
-        .send(`count must be an integer, 1 - ${MAX_QRCODES_PER_REQUEST}`);
+        .send(`uuids must be 1 - ${MAX_QRCODES_PER_REQUEST} unique uuids`);
     }
 
-    const uuids = Array.from({ length: count }, () => uuidv4());
     const { qrcodes, err } = await QRCode.createMany(user.id, uuids);
     if (err) return next(err);
     return res.send(qrcodes);

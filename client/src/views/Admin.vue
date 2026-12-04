@@ -1,41 +1,14 @@
 <template>
   <div class="admin">
-    <div v-if="!printTiles.length" class="admin__manage">
+    <div v-if="!step" class="admin__manage">
       <h1>{{ $t("admin.title") }}</h1>
       <p class="admin__muted">
         {{ $t("admin.summary", { total: qrcodes.length, unused, linked }) }}
       </p>
 
-      <form class="admin__row" @submit.prevent="generate">
-        <label for="admin-count">{{ $t("admin.generate-label") }}</label>
-        <input
-          id="admin-count"
-          v-model.number="count"
-          class="admin__count"
-          type="number"
-          inputmode="numeric"
-          min="1"
-          :max="MAX_GENERATE"
-        />
-        <button class="admin__button active" :disabled="!canGenerate">
-          <i class="fas fa-plus"></i> {{ $t("admin.generate") }}
-        </button>
-      </form>
-
-      <div class="admin__row">
-        <button class="admin__button" :disabled="!unused" @click="print(true)">
-          <i class="fas fa-print"></i>
-          {{ $t("admin.print-unused", { count: unused }) }}
-        </button>
-        <button
-          class="admin__button"
-          :disabled="!selected.length"
-          @click="print(false)"
-        >
-          <i class="fas fa-print"></i>
-          {{ $t("admin.print-selected", { count: selected.length }) }}
-        </button>
-      </div>
+      <button class="admin__button active" @click="step = 1">
+        <i class="fas fa-plus"></i> {{ $t("admin.new") }}
+      </button>
 
       <div class="admin__row">
         <button
@@ -55,7 +28,6 @@
       <table v-else-if="loaded" class="admin__table">
         <thead>
           <tr>
-            <th></th>
             <th>{{ $t("admin.table-code") }}</th>
             <th>{{ $t("admin.table-spot") }}</th>
             <th></th>
@@ -63,14 +35,6 @@
         </thead>
         <tbody>
           <tr v-for="{ uuid, createdAt, qrspot } in visibleCodes" :key="uuid">
-            <td>
-              <input
-                v-model="selected"
-                type="checkbox"
-                :value="uuid"
-                :aria-label="uuid.slice(0, 8)"
-              />
-            </td>
             <td>
               <code :title="uuid">{{ uuid.slice(0, 8) }}</code>
               <div class="admin__muted">
@@ -104,27 +68,68 @@
       </table>
     </div>
 
-    <div v-else class="admin-print">
-      <div class="admin-print__toolbar">
-        <button class="admin__button" @click="printTiles = []">
-          <i class="fas fa-arrow-left"></i> {{ $t("admin.print-back") }}
-        </button>
-        <span>{{ $t("admin.print-count", { count: printTiles.length }) }}</span>
-        <button class="admin__button active" @click="openPrintDialog">
-          <i class="fas fa-print"></i> {{ $t("admin.print") }}
-        </button>
+    <!-- New codes: choose an amount, print them, then publish them. -->
+    <div v-else class="admin-flow">
+      <div class="admin-flow__toolbar">
+        <ol class="admin-flow__steps">
+          <li
+            v-for="(name, index) in ['amount', 'print', 'publish']"
+            :key="name"
+            :class="{ active: step === index + 1 }"
+          >
+            {{ $t(`admin.step-${name}`) }}
+          </li>
+        </ol>
+        <div class="admin__row">
+          <button class="admin__button" @click="cancel">
+            {{ $t("admin.cancel") }}
+          </button>
+          <button
+            v-if="step === 1"
+            class="admin__button active"
+            :disabled="!validCount"
+            @click="createDrafts"
+          >
+            {{ $t("admin.next") }}
+          </button>
+          <button
+            v-else
+            class="admin__button"
+            :class="{ active: step === 2 }"
+            @click="printDrafts"
+          >
+            <i class="fas fa-print"></i> {{ $t("admin.print") }}
+          </button>
+          <button
+            v-if="step === 3"
+            class="admin__button active"
+            :disabled="publishing"
+            @click="publish"
+          >
+            {{ $t("admin.publish", { count: drafts.length }) }}
+          </button>
+        </div>
       </div>
-      <div class="admin-print__sheet">
-        <div
-          v-for="tile in printTiles"
-          :key="tile.uuid"
-          class="admin-print__tile"
-        >
-          <div class="admin-print__qr">
-            <img :src="tile.src" :alt="tile.uuid" />
-            <img class="admin-print__logo" src="@/assets/logo.png" alt="" />
+
+      <form v-if="step === 1" class="admin__row" @submit.prevent="createDrafts">
+        <label for="admin-count">{{ $t("admin.amount-label") }}</label>
+        <input
+          id="admin-count"
+          v-model.number="count"
+          class="admin__count"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          :max="MAX_CODES"
+        />
+      </form>
+      <div v-else class="admin-flow__sheet">
+        <div v-for="draft in drafts" :key="draft.uuid" class="admin-flow__tile">
+          <div class="admin-flow__qr">
+            <img :src="draft.src" :alt="draft.uuid" />
+            <img class="admin-flow__logo" src="@/assets/logo.png" alt="" />
           </div>
-          <code>{{ tile.uuid.slice(0, 8) }}</code>
+          <code>{{ draft.uuid.slice(0, 8) }}</code>
         </div>
       </div>
     </div>
@@ -135,21 +140,23 @@
 import { defineComponent, watch } from "vue";
 import { api } from "@/utils/api";
 import { useQRSpotStore } from "@/store/store-qr-spot";
+import { usePopupStore } from "@/store/store-popup";
 
-const MAX_GENERATE = 100;
+const MAX_CODES = 100;
 
 export default defineComponent({
   name: "Admin",
   data() {
     return {
-      MAX_GENERATE,
+      MAX_CODES,
       filter: "all",
       qrcodes: [],
-      selected: [],
-      count: 10,
       loaded: false,
-      generating: false,
-      printTiles: []
+      // 0: list, 1: amount, 2: print, 3: publish
+      step: 0,
+      count: 10,
+      drafts: [],
+      publishing: false
     };
   },
   computed: {
@@ -164,14 +171,9 @@ export default defineComponent({
     unused() {
       return this.qrcodes.length - this.linked;
     },
-    canGenerate() {
-      const { count, generating } = this;
-      return (
-        !generating &&
-        Number.isInteger(count) &&
-        count >= 1 &&
-        count <= MAX_GENERATE
-      );
+    validCount() {
+      const { count } = this;
+      return Number.isInteger(count) && count >= 1 && count <= MAX_CODES;
     }
   },
   // The router view is kept alive, so refresh every time the page is shown.
@@ -185,35 +187,59 @@ export default defineComponent({
       this.qrcodes = data;
       this.loaded = true;
     },
-    async generate() {
-      if (!this.canGenerate) return;
-      this.generating = true;
-      const { data, err } = await api.post("/api/qrcodes", {
-        body: JSON.stringify({ count: this.count })
-      });
-      this.generating = false;
-      if (err) return;
-
-      await this.fetchQRCodes();
-      this.selected = data.map(({ uuid }) => uuid);
-      this.filter = "unused";
-    },
     states(qrspot) {
       if (!qrspot) return ["unused"];
       const active = qrspot.active ? "active" : "inactive";
       return qrspot.missing ? [active, "missing"] : [active];
     },
-    async print(unused) {
+    // The codes only exist in the browser until they are published.
+    async createDrafts() {
+      if (!this.validCount) return;
       // Keeps the QR library out of the main bundle.
       const { qrSvgDataUrl } = await import("@/utils/qr-svg");
-      this.printTiles = this.qrcodes
-        .filter(({ uuid, qrspot }) =>
-          unused ? !qrspot : this.selected.includes(uuid)
-        )
-        .map(({ uuid }) => ({ uuid, src: qrSvgDataUrl(uuid) }));
+      this.drafts = Array.from({ length: this.count }, () => {
+        const uuid = crypto.randomUUID();
+        return { uuid, src: qrSvgDataUrl(uuid) };
+      });
+      this.step = 2;
     },
-    openPrintDialog() {
+    printDrafts() {
       window.print();
+      this.step = 3;
+    },
+    async publish() {
+      this.publishing = true;
+      const { err } = await api.post("/api/qrcodes", {
+        body: JSON.stringify({ uuids: this.drafts.map(({ uuid }) => uuid) })
+      });
+      this.publishing = false;
+      if (err) return;
+
+      this.reset();
+      this.filter = "unused";
+      this.fetchQRCodes();
+    },
+    cancel() {
+      if (this.step < 3) return this.reset();
+      const popup = usePopupStore();
+      popup.setPopup({
+        title: this.$t("admin.discard-title"),
+        subtitle: this.$t("admin.discard-text"),
+        options: [
+          {
+            name: this.$t("admin.discard"),
+            type: "danger",
+            action: () => {
+              popup.setPopup(false);
+              this.reset();
+            }
+          }
+        ]
+      });
+    },
+    reset() {
+      this.step = 0;
+      this.drafts = [];
     },
     async showOnMap(qrspot) {
       const store = useQRSpotStore();
@@ -313,13 +339,6 @@ export default defineComponent({
   code {
     font-size: 1rem;
   }
-
-  input {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin: 0;
-    vertical-align: middle;
-  }
 }
 
 .admin__badge {
@@ -353,20 +372,29 @@ export default defineComponent({
   border: none;
 }
 
-.admin-print__toolbar {
+.admin-flow__toolbar {
   position: sticky;
   top: 0;
   z-index: 1;
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
+  padding: 0.25rem 1rem;
   background: $secondary-color;
   box-shadow: $shadow-color;
 }
 
-.admin-print__sheet {
+.admin-flow__steps {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  padding: 0;
+  color: $grey-400;
+
+  .active {
+    font-weight: bold;
+    color: $text-color;
+  }
+}
+
+.admin-flow__sheet {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   max-width: 800px;
@@ -375,13 +403,13 @@ export default defineComponent({
   background: $white;
 }
 
-.admin-print__tile {
+.admin-flow__tile {
   padding: 6%;
   border: 1px dashed $grey-400;
   break-inside: avoid;
 }
 
-.admin-print__qr {
+.admin-flow__qr {
   position: relative;
 
   img {
@@ -389,7 +417,7 @@ export default defineComponent({
     width: 100%;
   }
 
-  .admin-print__logo {
+  .admin-flow__logo {
     position: absolute;
     top: 38%;
     left: 38%;
@@ -408,7 +436,7 @@ export default defineComponent({
 // The app shell is a fixed, non-scrolling flex column: let the sheet flow over
 // as many pages as it needs. Only applies while the sheet is shown.
 @media print {
-  html:has(.admin-print) {
+  html:has(.admin-flow__sheet) {
     &,
     body,
     #app,
@@ -424,11 +452,11 @@ export default defineComponent({
     // index.html and App.vue both have an #app element, one inside the other.
     #app > :not(.admin):not(#app),
     .snackbar-container,
-    .admin-print__toolbar {
+    .admin-flow__toolbar {
       display: none !important;
     }
 
-    .admin-print__sheet {
+    .admin-flow__sheet {
       max-width: none;
       margin: 0;
     }

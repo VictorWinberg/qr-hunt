@@ -5,10 +5,6 @@
   "admin": {
     "title": "Códigos QR",
     "summary": "{total} códigos · {unused} sin usar · {linked} vinculados",
-    "generate-label": "Códigos nuevos",
-    "generate": "Generar",
-    "print-unused": "Imprimir sin usar ({count})",
-    "print-selected": "Imprimir seleccionados ({count})",
     "filter-all": "Todos",
     "filter-unused": "Sin usar",
     "filter-linked": "Vinculados",
@@ -20,9 +16,18 @@
     "state-inactive": "Inactivo",
     "state-missing": "Desaparecido",
     "show-on-map": "Ver en el mapa",
-    "print-back": "Volver",
-    "print-count": "{count} códigos",
-    "print": "Imprimir"
+    "new": "Nuevos códigos QR",
+    "step-amount": "1. Cantidad",
+    "step-print": "2. Imprimir",
+    "step-publish": "3. Publicar",
+    "amount-label": "¿Cuántos códigos?",
+    "next": "Siguiente",
+    "cancel": "Cancelar",
+    "print": "Imprimir",
+    "publish": "Publicar {count} códigos",
+    "discard-title": "Descartar códigos",
+    "discard-text": "Los códigos impresos no funcionarán si no los publicas.",
+    "discard": "Descartar"
   },
   "common": {
     "delete": "Eliminar",
