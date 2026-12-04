@@ -1,5 +1,5 @@
 const { haveCalled } = require("../utils");
-const { now } = require("../dayjs");
+const { now, hasAnniversaryPassed } = require("../dayjs");
 
 module.exports = {
   THANKFUL: ({ req, res }) => {
@@ -64,6 +64,12 @@ module.exports = {
       return true;
     }
     return false;
+  },
+  MEMBER_ANNIVERSARY: ({ req, res }) => {
+    return [
+      haveCalled(req, res)("/api/user", "GET"),
+      hasAnniversaryPassed(req.user.created_at)
+    ];
   },
   LEVEL_UP: async ({ req, res, db }) => {
     if (!haveCalled(req, res)("/api/user", "GET")) return false;
