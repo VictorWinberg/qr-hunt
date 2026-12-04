@@ -56,7 +56,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState } from "pinia";
 import { useQRSpotStore } from "@/store/store-qr-spot";
 import dayjs from "@/plugins/dayjs";
@@ -65,7 +65,7 @@ import { api } from "@/utils/api";
 import { EVENT_TYPE } from "@/constants";
 import QRSpotReview from "./QRSpotReview.vue";
 
-export default Vue.extend({
+export default defineComponent({
   components: { QRSpotReview },
   data() {
     return {
@@ -103,7 +103,7 @@ export default Vue.extend({
   created() {
     EventBus.$on(EVENT_TYPE.QR_SPOT_COMMENTS_UPDATE, this.fetchComments);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     EventBus.$off(EVENT_TYPE.QR_SPOT_COMMENTS_UPDATE, this.fetchComments);
   },
   methods: {

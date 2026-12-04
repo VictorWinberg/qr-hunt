@@ -1,183 +1,203 @@
 <template>
-  <GmapMap
+  <GoogleMap
     ref="mapRef"
+    :api-key="apiKey"
+    version="beta"
     :center="mapCoords"
     :zoom="mapZoom"
-    :options="{
-      mapId: '153063bbe11287f1',
-      gestureHandling: 'greedy',
-      zoomControl: true,
-      zoomControlOptions: { position: 3 },
-      scaleControl: false,
-      rotateControl: false,
-      mapTypeControl: false,
-      fullscreenControl: false,
-      clickableIcons: false,
-      draggable: !spotDetailsOpen
-    }"
+    map-id="153063bbe11287f1"
+    gesture-handling="greedy"
+    :zoom-control="true"
+    zoom-control-position="TOP_RIGHT"
+    :scale-control="false"
+    :rotate-control="false"
+    :map-type-control="false"
+    :fullscreen-control="false"
+    :clickable-icons="false"
+    :draggable="!spotDetailsOpen"
+    class="vue-map-container"
     :class="mapContainerClass"
     @click="onMapClick"
     @dragend="handleDrag"
     @zoom_changed="handleZoom"
-    @heading_changed="heading => (mapHeading = heading)"
-    @tilt_changed="tilt => (mapTilt = tilt)"
+    @heading_changed="mapHeading = map ? map.getHeading() || 0 : 0"
+    @tilt_changed="mapTilt = map ? map.getTilt() || 0 : 0"
   >
-    <GmapInfoWindow
-      :options="infoWindow.options"
-      :position="infoWindow.coords"
-      :opened="infoWindow.open"
-      @closeclick="infoWindow.open = false"
-    />
-
-    <GmapMarker
+    <Marker
       v-if="userCoords"
-      :position="userCoords"
-      :z-index="100"
-      :icon="{
-        url: icons.positionMarker,
-        anchor: { x: 12, y: 12 }
+      :options="{
+        position: userCoords,
+        zIndex: 100,
+        icon: {
+          url: icons.positionMarker,
+          anchor: { x: 12, y: 12 }
+        }
       }"
       @click="centerMapToUser"
     />
-    <GmapMarker
+    <Marker
       v-else
-      :position="{ lat: 0, lng: 0 }"
-      :z-index="100"
-      :icon="{
-        url: icons.spinner,
-        anchor: { x: 50, y: 50 },
-        scaledSize: { width: 100, height: 100 }
+      :options="{
+        position: { lat: 0, lng: 0 },
+        zIndex: 100,
+        icon: {
+          url: icons.spinner,
+          anchor: { x: 50, y: 50 },
+          scaledSize: { width: 100, height: 100 }
+        },
+        label: locationDisabledLabel
       }"
-      :label="locationDisabledLabel"
       @click="centerMapToUser"
     />
 
-    <GmapCircle
+    <Circle
       v-if="userCoords"
-      :center="userCoords"
-      :radius="20"
-      :options="userAccuracyCircleOptions"
+      :options="{
+        ...userAccuracyCircleOptions,
+        center: userCoords,
+        radius: 20
+      }"
     />
 
-    <GmapMarker
+    <Marker
       v-for="(marker, index) in markers"
       :key="index"
-      :position="{ lat: Number(marker.lat), lng: Number(marker.lng) }"
-      :clickable="!spotDetailsOpen"
-      :icon="getIcon(marker)"
+      :options="{
+        position: { lat: Number(marker.lat), lng: Number(marker.lng) },
+        clickable: !spotDetailsOpen,
+        icon: getIcon(marker)
+      }"
       @click="() => onMarkerClick(marker)"
     />
 
-    <GmapCircle
+    <Circle
       v-for="(marker, index) in markers.filter(m => !m.missing)"
       :key="`${index}-c`"
-      :center="{ lat: Number(marker.lat), lng: Number(marker.lng) }"
-      :radius="15"
-      :options="qrSpotCircleOptions"
-    />
-
-    <GmapMarker
-      v-for="(marker, index) in recent(markers)"
-      :key="`${index}-o`"
-      :position="{ lat: Number(marker.lat), lng: Number(marker.lng) }"
-      :clickable="false"
-      :icon="{
-        url: icons.puff,
-        anchor: { x: 32, y: 32 },
-        scaledSize: { width: 64, height: 64 }
+      :options="{
+        ...qrSpotCircleOptions,
+        center: { lat: Number(marker.lat), lng: Number(marker.lng) },
+        radius: 15
       }"
     />
 
-    <GmapPolyline
+    <Marker
+      v-for="(marker, index) in recent(markers)"
+      :key="`${index}-o`"
+      :options="{
+        position: { lat: Number(marker.lat), lng: Number(marker.lng) },
+        clickable: false,
+        icon: {
+          url: icons.puff,
+          anchor: { x: 32, y: 32 },
+          scaledSize: { width: 64, height: 64 }
+        }
+      }"
+    />
+
+    <Polyline
       v-if="routePath.length"
-      :path="routePath"
-      :options="routePolylineOptions"
+      :options="{ ...routePolylineOptions, path: routePath }"
     />
 
-    <GmapMarker
+    <Marker
       v-if="routeStartMarker && routeEndpointsSame && !routeEndpointsDraggable"
-      :position="routeStartMarker"
-      :z-index="130"
-      :label="routeEndpointLabel('A/B', '10px')"
-      :icon="routeEndpointIcon('brand', 14)"
+      :options="{
+        position: routeStartMarker,
+        zIndex: 130,
+        label: routeEndpointLabel('A/B', '10px'),
+        icon: routeEndpointIcon('brand', 14)
+      }"
     />
 
-    <GmapMarker
+    <Marker
       v-if="
         routeStartMarker && (routeEndpointsDraggable || !routeEndpointsSame)
       "
-      :position="routeStartMarker"
-      :draggable="routeEndpointsDraggable"
-      :z-index="131"
-      :label="routeEndpointLabel('A')"
-      :icon="routeEndpointIcon('start', 11)"
+      :options="{
+        position: routeStartMarker,
+        draggable: routeEndpointsDraggable,
+        zIndex: 131,
+        label: routeEndpointLabel('A'),
+        icon: routeEndpointIcon('start', 11)
+      }"
       @dragend="event => onRouteEndpointDrag('start', event)"
     />
 
-    <GmapMarker
+    <Marker
       v-if="routeEndMarker && (routeEndpointsDraggable || !routeEndpointsSame)"
-      :position="routeEndMarker"
-      :draggable="routeEndpointsDraggable"
-      :z-index="132"
-      :label="routeEndpointLabel('B')"
-      :icon="routeEndpointIcon('end', 11)"
+      :options="{
+        position: routeEndMarker,
+        draggable: routeEndpointsDraggable,
+        zIndex: 132,
+        label: routeEndpointLabel('B'),
+        icon: routeEndpointIcon('end', 11)
+      }"
       @dragend="event => onRouteEndpointDrag('end', event)"
     />
 
-    <GmapMarker
+    <Marker
       v-for="(stop, index) in routeStops"
       :key="`route-${stop.id || index}`"
-      :position="{ lat: Number(stop.lat), lng: Number(stop.lng) }"
-      :z-index="120"
-      :label="routeStopLabel(stop, index)"
-      :icon="routeStopIcon(stop)"
+      :options="{
+        position: { lat: Number(stop.lat), lng: Number(stop.lng) },
+        zIndex: 120,
+        label: routeStopLabel(stop, index),
+        icon: routeStopIcon(stop)
+      }"
       @click="() => select(stop)"
     />
 
-    <div id="streak-button" class="control-button" @click="explainStreak">
-      <div class="control-button__streak" :class="{ 'no-streak': !showStreak }">
-        <Flame v-if="showStreak" />
-        <p class="control-button__streak__count">
-          {{ user.streak }}
-        </p>
+    <!-- Moved into the map's control slots by createMapElements(). -->
+    <div class="vue-map-hidden">
+      <div id="streak-button" class="control-button" @click="explainStreak">
+        <div
+          class="control-button__streak"
+          :class="{ 'no-streak': !showStreak }"
+        >
+          <Flame v-if="showStreak" />
+          <p class="control-button__streak__count">
+            {{ user.streak }}
+          </p>
+        </div>
       </div>
-    </div>
 
-    <div id="position-button" class="control-button" @click="centerMapToUser">
-      <img
-        alt="My Location"
-        class="control-button__icon"
-        src="@/assets/position-button.svg"
-      />
-    </div>
-
-    <div
-      id="route-button"
-      class="control-button"
-      :class="{ active: routeOpen }"
-      @click="toggleRoutePlanner"
-    >
-      <i class="fas fa-route control-button__fa"></i>
-    </div>
-
-    <div id="compass-button" class="control-button" @click="resetHeading">
-      <div
-        class="control-button__inner"
-        :style="`transform: rotateX(-${mapTilt}deg)`"
-      >
+      <div id="position-button" class="control-button" @click="centerMapToUser">
         <img
-          :style="`transform: rotate(-${mapHeading}deg)`"
-          alt="Compass"
+          alt="My Location"
           class="control-button__icon"
-          src="@/assets/compass.svg"
+          src="@/assets/position-button.svg"
         />
       </div>
+
+      <div
+        id="route-button"
+        class="control-button"
+        :class="{ active: routeOpen }"
+        @click="toggleRoutePlanner"
+      >
+        <i class="fas fa-route control-button__fa"></i>
+      </div>
+
+      <div id="compass-button" class="control-button" @click="resetHeading">
+        <div
+          class="control-button__inner"
+          :style="`transform: rotateX(-${mapTilt}deg)`"
+        >
+          <img
+            :style="`transform: rotate(-${mapHeading}deg)`"
+            alt="Compass"
+            class="control-button__icon"
+            src="@/assets/compass.svg"
+          />
+        </div>
+      </div>
     </div>
-  </GmapMap>
+  </GoogleMap>
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
+import { GoogleMap, Marker, Circle, Polyline } from "vue3-google-map";
 import { mapState, mapActions } from "pinia";
 import { useUserStore } from "@/store/store-user";
 import { usePopupStore } from "@/store/store-popup";
@@ -199,24 +219,18 @@ import markerNew from "@/assets/qr-spot-marker--new.svg";
 import markerUsed from "@/assets/qr-spot-marker--used.svg";
 import markerFree from "@/assets/qr-spot-marker--free.svg";
 
-export default Vue.extend({
+export default defineComponent({
   components: {
+    GoogleMap,
+    Marker,
+    Circle,
+    Polyline,
     Flame
   },
   data() {
     const { mapCoords, mapZoom } = localStorage;
     return {
-      infoWindow: {
-        coords: null,
-        open: false,
-        options: {
-          content: "",
-          pixelOffset: {
-            width: 0,
-            height: -35
-          }
-        }
-      },
+      apiKey: import.meta.env.VITE_APP_GOOGLE_API_KEY || "",
       mapCoords: mapCoords ? JSON.parse(mapCoords) : { lat: 0, lng: 0 },
       mapZoom: mapZoom ? Number(mapZoom) : 14,
       mapHeading: 0,
@@ -270,20 +284,20 @@ export default Vue.extend({
       return {
         clickable: false,
         fillColor: mapTheme.userAccuracyFill,
-        fillOpacity: "0.15",
+        fillOpacity: 0.15,
         strokeColor: mapTheme.white,
-        strokeOpacity: "0.5",
-        strokeWeight: "2"
+        strokeOpacity: 0.5,
+        strokeWeight: 2
       };
     },
     qrSpotCircleOptions() {
       return {
         clickable: false,
         fillColor: mapTheme.markerBrown,
-        fillOpacity: "0.2",
+        fillOpacity: 0.2,
         strokeColor: mapTheme.markerBrown,
-        strokeOpacity: "0.5",
-        strokeWeight: "2"
+        strokeOpacity: 0.5,
+        strokeWeight: 2
       };
     },
     routePolylineOptions() {
@@ -320,11 +334,11 @@ export default Vue.extend({
     this.fetchQRSpots();
     EventBus.$on(EVENT_TYPE.QR_SPOTS_UPDATE, this.onQRSpotsUpdate);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     EventBus.$off(EVENT_TYPE.QR_SPOTS_UPDATE, this.onQRSpotsUpdate);
   },
   async mounted() {
-    const map = await this.$refs.mapRef.$mapPromise;
+    const map = await this.whenMapReady();
     this.setMap(map);
     this.watchCurrentPosition();
     this.createMapElements();
@@ -339,6 +353,19 @@ export default Vue.extend({
       seedRouteEndpoints: "seedEndpoints",
       setRouteEndpoint: "setEndpoint"
     }),
+    whenMapReady() {
+      return new Promise(resolve => {
+        const stop = this.$watch(
+          () => this.$refs.mapRef && this.$refs.mapRef.ready,
+          ready => {
+            if (!ready) return;
+            resolve(this.$refs.mapRef.map);
+            this.$nextTick(() => stop());
+          },
+          { immediate: true }
+        );
+      });
+    },
     onMapClick() {
       if (this.routeOpen) {
         this.closeRoutePlanner();
@@ -397,10 +424,10 @@ export default Vue.extend({
       const center = this.map.getCenter();
       this.mapCoords = { lat: center.lat(), lng: center.lng() };
     },
-    handleZoom(zoom) {
+    handleZoom() {
       clearTimeout(this.zoomChange);
       this.zoomChange = setTimeout(() => {
-        this.mapZoom = zoom;
+        if (this.map) this.mapZoom = this.map.getZoom();
       }, 1000);
     },
     watchCurrentPosition() {
@@ -535,6 +562,14 @@ export default Vue.extend({
 </script>
 
 <style lang="scss">
+.vue-map-container {
+  position: relative;
+}
+
+.vue-map-hidden {
+  display: none;
+}
+
 .control-button {
   display: flex;
   align-items: center;

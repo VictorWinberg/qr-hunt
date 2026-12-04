@@ -26,13 +26,13 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import EventBus from "@/plugins/event-bus";
 import Snackbar from "@/plugins/snackbar";
 import { api } from "@/utils/api";
 import { EVENT_TYPE } from "@/constants";
 
-export default Vue.extend({
+export default defineComponent({
   props: {
     shardId: { type: Number, required: true }
   },

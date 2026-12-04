@@ -6,7 +6,7 @@ module.exports = {
     "eslint:recommended",
     "plugin:@typescript-eslint/recommended",
     "prettier/@typescript-eslint",
-    "plugin:vue/recommended",
+    "plugin:vue/vue3-recommended",
     "@vue/standard",
     "@vue/typescript",
     "@vue/prettier"

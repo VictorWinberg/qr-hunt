@@ -1,13 +1,10 @@
-import Vue from "vue";
-import VueRouter, { RouteConfig } from "vue-router";
+import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
 
 import Home from "@/views/Home.vue";
 import User from "@/views/User.vue";
 import NotFound from "@/views/NotFound.vue";
 
-Vue.use(VueRouter);
-
-const defaultRoutes: RouteConfig[] = [
+const defaultRoutes: RouteRecordRaw[] = [
   {
     path: "/",
     name: "Home",
@@ -25,14 +22,13 @@ const defaultRoutes: RouteConfig[] = [
     props: true
   },
   {
-    path: "*",
+    path: "/:pathMatch(.*)*",
     component: NotFound
   }
 ];
 
-const router = new VueRouter({
-  mode: "history",
-  base: import.meta.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: defaultRoutes
 });
 

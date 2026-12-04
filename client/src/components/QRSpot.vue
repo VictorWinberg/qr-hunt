@@ -39,7 +39,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState, mapActions } from "pinia";
 import { useUserStore } from "@/store/store-user";
 import { useQRSpotStore } from "@/store/store-qr-spot";
@@ -48,7 +48,7 @@ import QRSpotView from "./QRSpotView.vue";
 import QRSpotUpdate from "./QRSpotUpdate.vue";
 import { calculateWalkingTime, distance } from "@/utils/geo";
 
-export default Vue.extend({
+export default defineComponent({
   name: "QRSpot",
   components: {
     QRSpotView,

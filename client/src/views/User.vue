@@ -83,7 +83,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { api } from "@/utils/api";
 import { hashColor } from "@/utils/color";
 import UserAchievements from "@/components/UserAchievements.vue";
@@ -91,7 +91,7 @@ import UserLeaderboard from "@/components/UserLeaderboard.vue";
 import UserSettings from "@/components/UserSettings.vue";
 import Flame from "@/components/Flame.vue";
 
-export default Vue.extend({
+export default defineComponent({
   components: {
     UserAchievements,
     UserLeaderboard,

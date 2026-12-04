@@ -9,7 +9,7 @@
           {{ $t("leaderboard.total") }}
         </span>
         <span v-else>
-          {{ $t("common.month-names")[month - 1] }} {{ year }}
+          {{ $tm("common.month-names")[month - 1] }} {{ year }}
         </span>
       </h3>
       <a :class="['nav--left', first ? 'disabled' : '']" @click="nav(-1)">
@@ -50,13 +50,13 @@
     </table>
 
     <h4 v-else-if="leaderboard">
-      {{ emptyLeaderboard($t("leaderboard.empty-alternative-texts")) }}
+      {{ emptyLeaderboard($tm("leaderboard.empty-alternative-texts")) }}
     </h4>
   </div>
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState, mapActions } from "pinia";
 import { useUserStore } from "@/store/store-user";
 import { EVENT_TYPE } from "@/constants";
@@ -64,7 +64,7 @@ import { api } from "@/utils/api";
 import EventBus from "@/plugins/event-bus";
 import { now } from "@/plugins/dayjs";
 
-export default Vue.extend({
+export default defineComponent({
   data() {
     return {
       date: now().startOf("month"),
@@ -92,7 +92,7 @@ export default Vue.extend({
     this.fetchLeaderboard();
     EventBus.$on(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchLeaderboard);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     EventBus.$off(EVENT_TYPE.API_REQUEST_UPDATE, this.fetchLeaderboard);
   },
   methods: {

@@ -88,7 +88,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapState, mapActions } from "pinia";
 import { useScanStore } from "@/store/store-scan";
 import { usePopupStore } from "@/store/store-popup";
@@ -97,7 +97,7 @@ import { QR_SPOT_MODE, QR_SPOT_PANEL, EVENT_TYPE } from "@/constants";
 import { api } from "@/utils/api";
 import EventBus from "@/plugins/event-bus";
 
-export default Vue.extend({
+export default defineComponent({
   data() {
     const { title, note, hint, missing } = useQRSpotStore().qrSpot;
     return {

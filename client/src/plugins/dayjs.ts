@@ -52,7 +52,7 @@ const loadDayjsLocale = async locale => {
   dayjs.locale(locale);
 };
 
-loadDayjsLocale(i18n.locale);
+loadDayjsLocale(i18n.locale.value);
 EventBus.$on(EVENT_TYPE.AUTH_CHANGE, ({ locale }) => {
   if (locale) loadDayjsLocale(locale);
 });

@@ -3,6 +3,7 @@ import { api } from "@/utils/api";
 import Snackbar from "@/plugins/snackbar";
 import EventBus from "@/plugins/event-bus";
 import { defineStore } from "pinia";
+import { markRaw } from "vue";
 import { usePopupStore } from "./store-popup";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -19,7 +20,8 @@ export const useQRSpotStore = defineStore("qrSpot", {
   }),
   actions: {
     setMap(value) {
-      this.map = value;
+      // Google Maps objects must not be wrapped in a reactive proxy.
+      this.map = value ? markRaw(value) : value;
     },
     setMarkers(value) {
       this.markers = value;
