@@ -12,25 +12,11 @@
  *     QRCodeWithSpot:
  *       allOf:
  *         - $ref: '#/components/schemas/QRCode'
- *         - type: object
- *           properties:
+ *         - properties:
  *             qrspot:
  *               nullable: true
- *               description: The spot the code is linked to, null when unused
- *               type: object
- *               properties:
- *                 id:
- *                   type: integer
- *                 title:
- *                   type: string
- *                 lat:
- *                   type: number
- *                 lng:
- *                   type: number
- *                 active:
- *                   type: boolean
- *                 missing:
- *                   type: boolean
+ *               description: id, title, lat, lng, active and missing of the linked spot, null when unused
+ *               $ref: '#/components/schemas/QRSpot'
  */
 
 module.exports = db => ({

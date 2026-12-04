@@ -5,7 +5,7 @@ import EventBus from "./event-bus";
 
 const delay = 3 * 1000;
 const THANKFUL_MIN_LVL = 5;
-let timeout: ReturnType<typeof setTimeout> | undefined;
+let timeout = -1;
 let userLvl = 0;
 
 export const newAchievements = async () => {
