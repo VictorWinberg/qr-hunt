@@ -38,7 +38,7 @@ const welcome = () => {
       <i class="fal fa-grin-hearts"></i>
       <br/>
       <h3>Let the QR-Hunt begin! <i class="fas fa-helmet-battle"></i> <i class="fas fa-fist-raised"></i></h3>
-      <img width='25%' src='${logo}'/>
+      <img width='25%' src="${logo}"/>
     `,
     textColor: "black",
     actionText: "enter <i class='far fa-swords'></i>",

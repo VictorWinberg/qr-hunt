@@ -26,23 +26,23 @@ setTimeout(() => {
             {
               title: t.start.startTitle,
               intro: t.start.startIntro({
-                logo: `<img width='50%' src='${logo}' style="display: block; margin: auto;"/>`
+                logo: `<img width='50%' src="${logo}" style="display: block; margin: auto;"/>`
               })
             },
             {
               title: t.start.mapTitle,
               element: document.querySelector(".vue-map-container"),
               intro: t.start.mapIntro({
-                icon: `<img src='${googleIcon}'/>`
+                icon: `<img src="${googleIcon}"/>`
               })
             },
             {
               title: t.start.qrTitle,
               element: document.querySelector(".vue-map-container"),
               intro: t.start.qrIntro({
-                iconFree: `<img src='${markerFree}' style='vertical-align: middle'/>`,
-                iconNew: `<img src='${markerNew}' style='vertical-align: middle'/>`,
-                iconUsed: `<img src='${markerUsed}' style='vertical-align: middle'/>`
+                iconFree: `<img src="${markerFree}" style='vertical-align: middle'/>`,
+                iconNew: `<img src="${markerNew}" style='vertical-align: middle'/>`,
+                iconUsed: `<img src="${markerUsed}" style='vertical-align: middle'/>`
               })
             },
             {
@@ -57,7 +57,7 @@ setTimeout(() => {
               title: t.start.youTitle,
               element: document.querySelector("#position-button"),
               intro: t.start.youIntro({
-                icon: `<img src='${positionButton}' style='vertical-align: middle'/>`
+                icon: `<img src="${positionButton}" style='vertical-align: middle'/>`
               }),
               position: "top"
             },
