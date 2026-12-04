@@ -42,9 +42,24 @@
               :style="{ backgroundImage: `url(${user.photo})` }"
             ></div>
           </td>
-          <td>
-            {{ user.name || user.username }}
-            <span v-if="user.streak > 2">🔥</span>
+          <td class="leaderboard__user">
+            <div class="leaderboard__user-inner">
+              <span class="leaderboard__name">
+                {{ user.name || user.username }}
+              </span>
+              <span
+                v-if="user.streak > 2"
+                class="leaderboard__streak"
+                role="img"
+                :title="$t('leaderboard.streak', { count: user.streak })"
+                :aria-label="$t('leaderboard.streak', { count: user.streak })"
+              >
+                <span aria-hidden="true">🔥</span>
+                <span class="leaderboard__streak__count">{{
+                  user.streak
+                }}</span>
+              </span>
+            </div>
           </td>
           <td align="right">{{ (user.dist / 1000).toFixed(1) }}</td>
           <td align="right">{{ user.score }}</td>
@@ -175,6 +190,42 @@ export default defineComponent({
   td {
     padding: 0.5rem;
   }
+}
+
+// The name cell takes the space that is left and truncates, so the streak,
+// distance and score never wrap or get pushed out at mobile width.
+.leaderboard__user {
+  width: 100%;
+  max-width: 0;
+}
+
+.leaderboard__user-inner {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.leaderboard__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard__streak {
+  display: inline-flex;
+  flex: none;
+  gap: 0.15rem;
+  align-items: center;
+  font-size: 0.85em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.leaderboard__streak__count {
+  font-family: Syne, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .user__photo {
