@@ -3,6 +3,7 @@
     "title": "Achievements"
   },
   "common": {
+    "close": "Close",
     "delete": "Delete",
     "month-names": [
       "January",
@@ -46,7 +47,6 @@
     "title": "Rewind {year}",
     "banner": "Your {year} Rewind is here",
     "open": "Watch",
-    "close": "Close",
     "tap-hint": "Tap to continue",
     "so-far": "so far",
     "other-years": "Other years:",
@@ -169,6 +169,10 @@
     "language-option": "Language",
     "logout-option": "Log out",
     "title": "Settings"
+  },
+  "update": {
+    "title": "Update available",
+    "confirm": "Update"
   },
   "user": {
     "experience-points": "xp",

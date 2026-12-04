@@ -1,10 +1,13 @@
+import { shallowRef } from "vue";
 import { registerSW } from "virtual:pwa-register";
 import Snackbar from "@/plugins/snackbar";
 
 const whitelist = ["qr.codies.se"];
 
+export const update = shallowRef<(() => Promise<void>) | null>(null);
+
 if (import.meta.env.PROD && whitelist.includes(location.hostname)) {
-  registerSW({
+  const updateSW = registerSW({
     onRegisteredSW(): void {
       console.log("Service worker has been registered.");
     },
@@ -12,7 +15,7 @@ if (import.meta.env.PROD && whitelist.includes(location.hostname)) {
       console.log("Content has been cached for offline use.");
     },
     onNeedRefresh(): void {
-      console.log("New content is available; please refresh.");
+      update.value = updateSW;
     },
     onRegisterError(error): void {
       if (navigator.onLine) {

@@ -3,6 +3,7 @@
     "title": "Utmärkelser"
   },
   "common": {
+    "close": "Stäng",
     "delete": "Ta bort",
     "month-names": [
       "Januari",
@@ -46,7 +47,6 @@
     "title": "Rewind {year}",
     "banner": "Din Rewind för {year} är här",
     "open": "Visa",
-    "close": "Stäng",
     "tap-hint": "Tryck för att fortsätta",
     "so-far": "hittills",
     "other-years": "Andra år:",
@@ -169,6 +169,10 @@
     "language-option": "Språk",
     "logout-option": "Logga  ut",
     "title": "Inställningar"
+  },
+  "update": {
+    "title": "Uppdatering tillgänglig",
+    "confirm": "Uppdatera"
   },
   "user": {
     "experience-points": "xp",
