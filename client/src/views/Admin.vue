@@ -35,11 +35,21 @@
         </thead>
         <tbody v-for="[date, codes] in batches" :key="date">
           <tr>
-            <th class="admin__muted" colspan="3">
+            <th class="admin__muted" colspan="2">
               {{
                 $t("admin.batch", { date, count: codes.length }, codes.length)
               }}
             </th>
+            <td class="admin__actions">
+              <button
+                class="admin__icon-button"
+                :title="$t('admin.reprint')"
+                :aria-label="$t('admin.reprint')"
+                @click="reprint(codes)"
+              >
+                <i class="fas fa-print"></i>
+              </button>
+            </td>
           </tr>
           <tr v-for="{ uuid, qrspot } in codes" :key="uuid">
             <td>
@@ -56,15 +66,23 @@
                 {{ $t(`admin.state-${state}`) }}
               </span>
             </td>
-            <td>
+            <td class="admin__actions">
               <button
                 v-if="qrspot && qrspot.active"
-                class="admin__map-button"
+                class="admin__icon-button"
                 :title="$t('admin.show-on-map')"
                 :aria-label="$t('admin.show-on-map')"
                 @click="showOnMap(qrspot)"
               >
                 <i class="fas fa-map-marker-alt"></i>
+              </button>
+              <button
+                class="admin__icon-button"
+                :title="$t('admin.reprint')"
+                :aria-label="$t('admin.reprint')"
+                @click="reprint([{ uuid }])"
+              >
+                <i class="fas fa-print"></i>
               </button>
             </td>
           </tr>
@@ -72,10 +90,11 @@
       </table>
     </div>
 
-    <!-- New codes: choose an amount, print them, then publish them. -->
+    <!-- New codes: choose an amount, print them, then publish them.
+         Reprinting existing codes only shows the sheet. -->
     <div v-else class="admin-flow">
       <div class="admin-flow__toolbar">
-        <ol class="admin-flow__steps">
+        <ol v-if="!reprinting" class="admin-flow__steps">
           <li
             v-for="(name, index) in ['amount', 'print', 'publish']"
             :key="name"
@@ -160,6 +179,7 @@ export default defineComponent({
       step: 0,
       count: 10,
       drafts: [],
+      reprinting: false,
       publishing: false
     };
   },
@@ -207,19 +227,29 @@ export default defineComponent({
       return qrspot.missing ? [active, "missing"] : [active];
     },
     // The codes only exist in the browser until they are published.
-    async createDrafts() {
+    createDrafts() {
       if (!this.validCount) return;
+      const drafts = Array.from({ length: this.count }, () => ({
+        uuid: crypto.randomUUID()
+      }));
+      return this.showSheet(drafts);
+    },
+    reprint(qrcodes) {
+      this.reprinting = true;
+      return this.showSheet(qrcodes);
+    },
+    async showSheet(qrcodes) {
       // Keeps the QR library out of the main bundle.
       const { qrSvgDataUrl } = await import("@/utils/qr-svg");
-      this.drafts = Array.from({ length: this.count }, () => {
-        const uuid = crypto.randomUUID();
-        return { uuid, src: qrSvgDataUrl(uuid) };
-      });
+      this.drafts = qrcodes.map(({ uuid }) => ({
+        uuid,
+        src: qrSvgDataUrl(uuid)
+      }));
       this.step = 2;
     },
     printDrafts() {
       window.print();
-      this.step = 3;
+      if (!this.reprinting) this.step = 3;
     },
     async publish() {
       this.publishing = true;
@@ -253,6 +283,7 @@ export default defineComponent({
     },
     reset() {
       this.step = 0;
+      this.reprinting = false;
       this.drafts = [];
     },
     async showOnMap(qrspot) {
@@ -380,7 +411,12 @@ export default defineComponent({
   background: $warning;
 }
 
-.admin__map-button {
+.admin__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin__icon-button {
   width: 2.75rem;
   height: 2.75rem;
   font-size: 1.25rem;
