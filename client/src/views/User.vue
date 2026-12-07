@@ -117,14 +117,16 @@ export default defineComponent({
   data() {
     return {
       user: {},
-      monthEntry: null,
-      fetchId: 0,
+      leaderboard: [],
       activeTab: 0,
       tabContentHeight: 0,
       tabs: []
     };
   },
   computed: {
+    monthEntry() {
+      return this.leaderboard.find(u => u.id === this.user.id);
+    },
     isMe() {
       return this.$route.name === "User";
     },
@@ -163,31 +165,20 @@ export default defineComponent({
       return nbr === this.activeTab;
     },
     async fetchUser() {
-      const { params } = this.$route;
-      const fetchId = ++this.fetchId;
-      const reset = setTimeout(() => {
-        this.user = {};
-        this.monthEntry = null;
-      }, 200);
-
+      const { id } = this.$route.params;
       const month = now().startOf("month");
       const from = month.format("YYYY-MM-DD");
       const to = month.add(1, "month").format("YYYY-MM-DD");
+      const reset = setTimeout(() => (this.user = {}), 200);
 
-      // Fetch user and monthly leaderboard in parallel and apply them
-      // together, so the name and all stats under it render at once.
       const [user, leaderboard] = await Promise.all([
-        params.id ? api.get("/api/users/" + params.id) : api.get("/api/user"),
+        api.get(id ? `/api/users/${id}` : "/api/user"),
         api.get(`/api/leaderboard/${from}/${to}`)
       ]);
 
       clearTimeout(reset);
-      if (fetchId !== this.fetchId) return;
-
-      this.user = user.err ? {} : user.data;
-      this.monthEntry = leaderboard.err
-        ? null
-        : (leaderboard.data.find(({ id }) => id === this.user.id) ?? null);
+      this.user = user.data ?? {};
+      this.leaderboard = leaderboard.data ?? [];
     },
     setTabs() {
       const { params } = this.$route;
