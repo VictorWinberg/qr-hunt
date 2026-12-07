@@ -117,13 +117,16 @@ export default defineComponent({
   data() {
     return {
       user: {},
-      monthEntry: null,
+      leaderboard: [],
       activeTab: 0,
       tabContentHeight: 0,
       tabs: []
     };
   },
   computed: {
+    monthEntry() {
+      return this.leaderboard.find(u => u.id === this.user.id);
+    },
     isMe() {
       return this.$route.name === "User";
     },
@@ -162,29 +165,20 @@ export default defineComponent({
       return nbr === this.activeTab;
     },
     async fetchUser() {
-      const { params } = this.$route;
-      const reset = setTimeout(() => (this.user = {}), 200);
-
-      const user = params.id
-        ? await api.get("/api/users/" + params.id)
-        : await api.get("/api/user");
-
-      clearTimeout(reset);
-
-      this.user = user.err ? {} : user.data;
-      this.fetchMonthEntry(this.user.id);
-    },
-    async fetchMonthEntry(userId) {
-      this.monthEntry = null;
-      if (userId == null) return;
-
+      const { id } = this.$route.params;
       const month = now().startOf("month");
       const from = month.format("YYYY-MM-DD");
       const to = month.add(1, "month").format("YYYY-MM-DD");
-      const leaderboard = await api.get(`/api/leaderboard/${from}/${to}`);
-      if (leaderboard.err || this.user.id !== userId) return;
+      const reset = setTimeout(() => (this.user = {}), 200);
 
-      this.monthEntry = leaderboard.data.find(({ id }) => id === userId);
+      const [user, leaderboard] = await Promise.all([
+        api.get(id ? `/api/users/${id}` : "/api/user"),
+        api.get(`/api/leaderboard/${from}/${to}`)
+      ]);
+
+      clearTimeout(reset);
+      this.user = user.data ?? {};
+      this.leaderboard = leaderboard.data ?? [];
     },
     setTabs() {
       const { params } = this.$route;
