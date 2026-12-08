@@ -1,3 +1,5 @@
+export const DEPLOYED_HOSTNAMES = ["qr.codies.se"];
+
 export const QR_SPOT_PANEL = {
   HIDE: "HIDE",
   SHOW_INFO: "SHOW_INFO",

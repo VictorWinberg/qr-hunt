@@ -24,6 +24,7 @@ import QRScanner from "qr-scanner";
 
 import { QR_SPOT_PANEL } from "@/constants";
 import { findCamera } from "@/utils/camera";
+import Snackbar from "@/plugins/snackbar";
 
 export default defineComponent({
   name: "QRScanner",
@@ -57,7 +58,7 @@ export default defineComponent({
   mounted() {
     if (!this.scanning) return;
 
-    this.initScanner();
+    this.initScanner().catch(this.handleScannerError);
   },
   beforeUnmount() {
     if (this.scanner) this.scanner.destroy();
@@ -93,6 +94,14 @@ export default defineComponent({
         this.handleQR(null);
         this.stopScan();
       }, this.timeoutMs);
+    },
+    handleScannerError(err) {
+      this.stopScan();
+      if (err?.name === "NotAllowedError") {
+        Snackbar.warn("Warn: Camera access denied");
+        return;
+      }
+      throw err;
     },
     async toggleFlash() {
       if (!this.scanner) return;

@@ -1,12 +1,11 @@
 import { shallowRef } from "vue";
 import { registerSW } from "virtual:pwa-register";
 import Snackbar from "@/plugins/snackbar";
-
-const whitelist = ["qr.codies.se"];
+import { DEPLOYED_HOSTNAMES } from "@/constants";
 
 export const update = shallowRef<(() => Promise<void>) | null>(null);
 
-if (import.meta.env.PROD && whitelist.includes(location.hostname)) {
+if (import.meta.env.PROD && DEPLOYED_HOSTNAMES.includes(location.hostname)) {
   const updateSW = registerSW({
     onRegisteredSW(): void {
       console.log("Service worker has been registered.");
