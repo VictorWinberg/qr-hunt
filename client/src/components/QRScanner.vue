@@ -97,7 +97,6 @@ export default defineComponent({
     },
     handleScannerError(err) {
       this.stopScan();
-      // The user denied or dismissed the camera prompt: expected, not a bug.
       if (err?.name === "NotAllowedError") {
         Snackbar.warn("Warn: Camera access denied");
         return;
