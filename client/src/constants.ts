@@ -1,3 +1,7 @@
+// Hostnames the app is deployed on. Sentry and the service worker stay off
+// elsewhere, e.g. a production build served from localhost in Docker.
+export const DEPLOYED_HOSTNAMES = ["qr.codies.se"];
+
 export const QR_SPOT_PANEL = {
   HIDE: "HIDE",
   SHOW_INFO: "SHOW_INFO",
