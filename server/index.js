@@ -49,12 +49,7 @@ app.use(express.static(path.resolve(__dirname, "..", "client", "dist")));
 
 // connect to our database
 const pg = new PGClient(DATABASE_URL);
-
 pg.connect();
-
-// Without a listener, a dropped connection (e.g. Postgres stopping on
-// reboot) becomes an uncaught exception.
-pg.on("error", err => console.warn("Postgres connection lost:", err.message));
 
 // authentication
 require("./passport")(passport, pg);
