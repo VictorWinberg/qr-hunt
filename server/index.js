@@ -50,17 +50,11 @@ app.use(express.static(path.resolve(__dirname, "..", "client", "dist")));
 // connect to our database
 const pg = new PGClient(DATABASE_URL);
 
-pg.on("error", err => {
-  // 57P01 = Postgres shutting down (Pi shutdown/reboot). Expected, not a bug.
-  if (err.code === "57P01") console.warn("Postgres shut down, exiting");
-  else console.error("Postgres connection error", err);
-  process.exit(1); // Docker restarts us
-});
+pg.connect();
 
-pg.connect().catch(err => {
-  console.warn("Postgres not reachable at startup, exiting", err.message);
-  process.exit(1);
-});
+// Without a listener, a dropped connection (e.g. Postgres stopping on
+// reboot) becomes an uncaught exception.
+pg.on("error", err => console.warn("Postgres connection lost:", err.message));
 
 // authentication
 require("./passport")(passport, pg);
@@ -111,6 +105,12 @@ app.use((err, _req, res, _next) => {
   res.status(500).send(err.message);
 });
 
-app.listen(PORT || 3000, () =>
+const server = app.listen(PORT || 3000, () =>
   console.log(`App running on port ${PORT || 3000}!`)
 );
+
+// docker stop sends SIGTERM; close cleanly instead of waiting to be killed
+process.on("SIGTERM", () => {
+  server.close();
+  pg.end().finally(() => process.exit(0));
+});
