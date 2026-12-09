@@ -100,6 +100,11 @@ app.use((err, _req, res, _next) => {
   res.status(500).send(err.message);
 });
 
-app.listen(PORT || 3000, () =>
+const server = app.listen(PORT || 3000, () =>
   console.log(`App running on port ${PORT || 3000}!`)
 );
+
+process.on("SIGTERM", () => {
+  server.close();
+  pg.end().finally(() => process.exit(0));
+});
