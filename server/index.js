@@ -104,7 +104,6 @@ const server = app.listen(PORT || 3000, () =>
   console.log(`App running on port ${PORT || 3000}!`)
 );
 
-// docker stop sends SIGTERM; close cleanly instead of waiting to be killed
 process.on("SIGTERM", () => {
   server.close();
   pg.end().finally(() => process.exit(0));
