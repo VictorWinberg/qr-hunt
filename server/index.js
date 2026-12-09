@@ -49,7 +49,18 @@ app.use(express.static(path.resolve(__dirname, "..", "client", "dist")));
 
 // connect to our database
 const pg = new PGClient(DATABASE_URL);
-pg.connect();
+
+pg.on("error", err => {
+  // 57P01 = Postgres shutting down (Pi shutdown/reboot). Expected, not a bug.
+  if (err.code === "57P01") console.warn("Postgres shut down, exiting");
+  else console.error("Postgres connection error", err);
+  process.exit(1); // Docker restarts us
+});
+
+pg.connect().catch(err => {
+  console.warn("Postgres not reachable at startup, exiting", err.message);
+  process.exit(1);
+});
 
 // authentication
 require("./passport")(passport, pg);
