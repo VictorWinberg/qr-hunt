@@ -2,6 +2,27 @@
   "achievements": {
     "title": "Logros"
   },
+  "admin": {
+    "title": "Códigos QR",
+    "summary": "{total} códigos · {unused} sin usar · {linked} vinculados",
+    "empty": "No hay códigos QR aquí",
+    "batch": "{date} · {count} código | {date} · {count} códigos",
+    "table-code": "Código",
+    "table-spot": "Lugar",
+    "state-unused": "Sin usar",
+    "state-active": "Activo",
+    "state-inactive": "Inactivo",
+    "state-missing": "Desaparecido",
+    "show-on-map": "Ver en el mapa",
+    "new": "Nuevos códigos QR",
+    "amount-label": "¿Cuántos códigos?",
+    "cancel": "Cancelar",
+    "print": "Imprimir",
+    "publish": "Publicar {count} código | Publicar {count} códigos",
+    "discard-title": "Descartar códigos",
+    "discard-text": "Los códigos impresos no funcionarán si no los publicas.",
+    "discard": "Descartar"
+  },
   "common": {
     "close": "Cerrar",
     "delete": "Eliminar",
@@ -163,6 +184,7 @@
     "title": "Escanear QR"
   },
   "settings": {
+    "admin-option": "Gestionar códigos QR",
     "delete-account-option": "Eliminar cuenta",
     "help-option": "Ayuda",
     "browser-language": "Idioma del navegador",
