@@ -1,0 +1,36 @@
+name: Recover Actions SSH key (one-off)
+
+# One-off: copies this repo's SSH_PRIVATE_KEY secret (the victorwinberg-actions@github deploy key)
+# to the gha user's ~/.ssh on the Pi, so it can be reused by other repos such as slopify.
+# Runs only for the PR that adds this file. Close that PR without merging once it has run.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/recover-actions-ssh-key.yml
+
+permissions:
+  contents: read
+
+jobs:
+  copy-key:
+    # Never for pull requests from forks (they get no secrets anyway).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: shimataro/ssh-key-action@v2.8.1
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: ${{ secrets.KNOWN_HOSTS }}
+
+      - name: Copy the key pair to gha's ~/.ssh on the Pi
+        run: |
+          set -euo pipefail
+          # Derive the public half; only its fingerprint is printed, never the key.
+          ssh-keygen -y -f ~/.ssh/id_rsa > /tmp/github-actions-qr-hunt.pub
+          echo "Key fingerprint: $(ssh-keygen -lf /tmp/github-actions-qr-hunt.pub)"
+
+          ssh gha@codies.se 'umask 077; mkdir -p ~/.ssh; cat > ~/.ssh/github-actions-qr-hunt' < ~/.ssh/id_rsa
+          ssh gha@codies.se 'cat > ~/.ssh/github-actions-qr-hunt.pub; chmod 644 ~/.ssh/github-actions-qr-hunt.pub' < /tmp/github-actions-qr-hunt.pub
+
+          # Check on the Pi that the stored private key matches the public key.
+          ssh gha@codies.se 'ls -l ~/.ssh/github-actions-qr-hunt*; ssh-keygen -y -f ~/.ssh/github-actions-qr-hunt | ssh-keygen -lf -'
