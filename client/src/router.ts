@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
 import Home from "@/views/Home.vue";
 import User from "@/views/User.vue";
 import NotFound from "@/views/NotFound.vue";
+import { adminGuard } from "@/utils/admin-guard";
 
 const defaultRoutes: RouteRecordRaw[] = [
   {
@@ -25,6 +26,12 @@ const defaultRoutes: RouteRecordRaw[] = [
     path: "/rewind/:year(\\d{4})?",
     name: "Rewind",
     component: () => import("@/views/Rewind.vue")
+  },
+  {
+    path: "/admin",
+    name: "Admin",
+    component: () => import("@/views/Admin.vue"),
+    beforeEnter: () => adminGuard()
   },
   {
     path: "/:pathMatch(.*)*",
