@@ -58,7 +58,7 @@ jobs:
 
       - name: Deploy to Pi
         run: |
-          ssh gha@codies.se <<'EOF'
+          ssh gha@ssh.codies.se <<'EOF'
             set -euo pipefail
             cd /opt/stacks/qr-hunt
             docker compose pull
